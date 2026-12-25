@@ -69,6 +69,24 @@ def test_the_audit_finds_a_column_that_is_written_after_the_outcome(raw):
     assert got["still running"]["TermInMonths"] == 0
 
 
+def test_another_spelling_of_the_same_value_is_no_change(raw):
+    """The snapshot of March writes 25000, TRUE and 10/1/2009 where September writes 25000.0, Y and 2009-10-01."""
+    new = raw.copy()
+    new["LoanStatus"] = "EXEMPT"
+    old = new.copy()
+    for c in ("GrossApproval", "SBAGuaranteedApproval", "JobsSupported", "TermInMonths"):
+        old[c] = pd.to_numeric(old[c]).map(lambda v: f"{v:.10g}")
+        new[c] = pd.to_numeric(new[c]).map(lambda v: f"{float(v)}")
+    for c in ("RevolverStatus", "CollateralInd"):
+        old[c] = old[c].map({"Y": "TRUE", "N": "FALSE"})
+    old["ApprovalDate"] = pd.to_datetime(old["ApprovalDate"]).map(lambda t: f"{t.month}/{t.day}/{t.year}")
+    for t in (old, new):
+        t.index = data.hashed_key(t)
+    got = audit.compare(old, new)["groups"]["still running"]
+    assert got.pop("loans") == len(raw)
+    assert set(got.values()) == {0.0}
+
+
 def test_the_audit_writes_counts_only(raw, tmp_path, monkeypatch, capsys):
     """No name, no address and no key made from them may leave the memory."""
     monkeypatch.setattr(audit, "RESULTS", tmp_path)

@@ -16,6 +16,8 @@ from .data import AT_APPROVAL, KEEP, PERSONAL, SUSPECT, fetch, hashed_key
 
 COLUMNS = [c for c in AT_APPROVAL + SUSPECT if c != "ApprovalDate"]  # the date is part of the key
 
+FLAGS = ["RevolverStatus", "CollateralInd"]
+
 
 def keyed(snapshot: str) -> pd.DataFrame:
     raw = fetch(snapshot, KEEP + PERSONAL)
@@ -26,11 +28,13 @@ def keyed(snapshot: str) -> pd.DataFrame:
 
 
 def plain(t: pd.DataFrame) -> pd.DataFrame:
-    """The same value in the same form: 60, 60.0 and "60 " are no change."""
+    """The same value in the same form: 60, 60.0 and "60 " are no change, and neither are TRUE and Y."""
     out = {}
     for c in COLUMNS:
         text = t[c].fillna("").astype(str).str.strip().str.upper()
-        number = pd.to_numeric(text, errors="coerce")
+        if c in FLAGS:
+            text = text.replace({"TRUE": "Y", "1": "Y", "FALSE": "N", "0": "N"})
+        number = pd.to_numeric(text, errors="coerce").astype(float)
         out[c] = text.where(number.isna(), number.round(4).astype(str))
     return pd.DataFrame(out, index=t.index)
 
@@ -65,8 +69,31 @@ def whole_years(d: pd.DataFrame) -> dict:
     }
 
 
+def what_term_became(old: pd.DataFrame, new: pd.DataFrame) -> dict:
+    """The loans charged off in between: is the new term longer or shorter, and is it near the age at charge-off?"""
+    both = old.index.intersection(new.index)
+    a, b = old.loc[both], new.loc[both]
+    status = lambda t: t["LoanStatus"].str.replace(" ", "")  # noqa: E731
+    mask = status(a).eq("EXEMPT") & status(b).eq("CHGOFF")
+    a, b = a[mask], b[mask]
+    was, now = (pd.to_numeric(t["TermInMonths"], errors="coerce") for t in (a, b))
+    date = lambda c: pd.to_datetime(b[c], errors="coerce", format="mixed")  # noqa: E731
+    age = (date("ChargeOffDate") - date("ApprovalDate")).dt.days / 30.44
+    share = lambda m: round(float(m.mean()), 4)  # noqa: E731
+    return {
+        "loans": int(mask.sum()),
+        "shorter": share(now < was),
+        "longer": share(now > was),
+        "old term within 6 months of the age at charge-off": share((was - age).abs() <= 6),
+        "new term within 6 months of the age at charge-off": share((now - age).abs() <= 6),
+        "median term, old and new": [float(was.median()), float(now.median())],
+        "median age at charge-off": round(float(age.median()), 1),
+    }
+
+
 def run() -> dict:
     old, new = keyed(OLD_SNAPSHOT), keyed(SNAPSHOT)
-    out = {"old": OLD_SNAPSHOT, "new": SNAPSHOT} | compare(old, new) | {"term in whole years": whole_years(new)}
+    out = {"old": OLD_SNAPSHOT, "new": SNAPSHOT} | compare(old, new)
+    out |= {"charged off in between": what_term_became(old, new), "term in whole years": whole_years(new)}
     (RESULTS / "audit.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
