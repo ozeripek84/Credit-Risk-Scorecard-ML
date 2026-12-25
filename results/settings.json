@@ -1,0 +1,17 @@
+{
+ "frozen": true,
+ "card": {
+  "groups": 8,
+  "smallest": 0.05,
+  "alpha": 1.0
+ },
+ "boosting": {
+  "n_estimators": 800,
+  "learning_rate": 0.01,
+  "num_leaves": 15,
+  "min_child_samples": 800,
+  "colsample_bytree": 0.4,
+  "subsample": 0.6,
+  "reg_lambda": 1.0
+ }
+}

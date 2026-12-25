@@ -18,7 +18,11 @@ from .models import Boosting, BoostSettings, inputs, make
 from .tune import between, by_quarter, known
 
 FILE = WEB / "model.json"
-SMALL = BoostSettings(n_estimators=120, learning_rate=0.08, num_leaves=8, colsample_bytree=0.6)
+# the best small setting on the loans of 2015, from results/tuning.json
+SMALL = BoostSettings(
+    n_estimators=150, learning_rate=0.04, num_leaves=7, min_child_samples=800, colsample_bytree=0.4, subsample=1.0,
+    reg_lambda=1.0,
+)  # fmt: skip
 
 
 def _flat(node: dict, out: list) -> int:
