@@ -60,7 +60,8 @@ no login and no limit on requests; it must not face the internet as it is.
 **How good.** {{table:main}}
 
 **What it cannot do.** It has only seen loans that were given; what it says about people who used to be refused is a guess
-([simulation](RESULTS.md#loans-that-were-refused)). It does not know the general economy: TODO-OVERSIGHT-DRIFT
+([simulation](RESULTS.md#loans-that-were-refused)). It does not know the general economy: in 2023 it expected fewer than half of the bad loans that came ({{quarter|2023Q3|card|expected to seen:.2f}} for every one seen
+in the last quarter).
 
 **The person.** The score is an opinion. A person decides, sees the three reasons, can overrule, and has to write down why.
 A warning about values never seen means: do not use the score. A share of overruled cases that rises is a sign that the card is
@@ -96,4 +97,7 @@ Each quarter: the shift of the score and of every input (PSI) against the traini
 overruled. Each January: train again on what is known by then, compare with the card in use, change only if the interval of the
 difference excludes zero. As soon as outcomes arrive: expected against seen.
 
-How that plan would have done in the test: TODO-MONITORING
+How that plan would have done in the test: badly for the level, well for the order. The shift of the score passed the usual limit of 0.1 in
+{{found|psi alarms, card}} of {{found|quarters}} quarters, and not in one of the last eight, in which the level went from right to half of the
+truth. The yearly training helped the order and not the level. So the plan needs one thing more that this data cannot give: the share
+of loans that are 30 or 60 days late, which is known after months and not after three years.

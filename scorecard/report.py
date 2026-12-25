@@ -50,7 +50,19 @@ def results() -> dict:
     r = {p.stem: json.loads(p.read_text()) for p in RESULTS.glob("*.json")}
     quarters, models = r["test"]["quarters"], r["test"]["models"]
     off = lambda m: [q["quarter"] for q in quarters if not WRONG[0] <= q[m]["expected to seen"] <= WRONG[1]]  # noqa: E731
+    r["quarter"] = {q["quarter"]: q | {"share": q["bad"] / q["loans"]} for q in quarters}
+    ages = [q["psi of inputs"]["business_age"] for q in quarters]
     r["found"] = {
+        "age shift": [min(ages), max(ages)],
+        "best on validation": {
+            m: max(t["auc"] for t in r["tuning"]["trials"] if t["model"] == m) for m in ("card", "boosting")
+        },
+        "directed gain": -r["test"]["comparisons"][2]["auc"][0],
+        "random gain": round(r["test"]["leaks"]["a random split"]["auc"] - models["boosting"]["auc"][0], 4),
+        "women less men": {
+            m: v["groups"]["women"]["approved"] - v["groups"]["men"]["approved"]
+            for m, v in r["fairness"]["models"].items()
+        },
         "win": [round(v, 4) for v in r["test"]["comparisons"][0]["auc"]],
         "quarters": len(quarters),
         "off, card": len(off("card")),
@@ -105,6 +117,14 @@ def table_comparisons(r: dict) -> str:
             + [f"{a:+.4f} ({low:+.4f} to {high:+.4f})", verdict, money]
         )
     return grid(["Comparison", "AUC, difference", "Verdict", "Charged off, USD million"], rows)
+
+
+def table_years(r: dict) -> str:
+    rows = []
+    for y, v in r["afterwards"]["win by year"].items():
+        cells = [f"{a:+.3f} ({low:+.3f} to {high:+.3f})" for a, low, high in v.values()]
+        rows.append([y if y != "2023" else "2023, to September", *cells])
+    return grid(["Win of the trees over the card, AUC", *(k[0].upper() + k[1:] for k in v)], rows)
 
 
 def table_foundation(r: dict) -> str:
@@ -169,14 +189,15 @@ def table_audit(r: dict) -> str:
 
 def table_leaks(r: dict) -> str:
     t, b = r["test"]["leaks"], r["test"]["models"]["boosting"]
-    s = r["test"]["labels shuffled"]
+    s = r["afterwards"]["labels shuffled"]
+    luck = lambda m: f"{s[m]['mean']:.3f} ({s[m]['lowest']:.3f} to {s[m]['highest']:.3f})"  # noqa: E731
     rows = [
         ["Boosted trees as used", f"{b['auc'][0]:.3f}", "the reference"],
         ["The final term added", f"{t['the term']['auc']:.3f}", "looks like a better model and is not one"],
         ["The amount charged off added", f"{t['the amount charged off']['auc']:.3f}", "must look absurdly good"],
         ["Test loans mixed into training at random", f"{t['a random split']['auc']:.3f}", "what a careless split says"],
-        ["Labels shuffled, card", f"{s['card']:.3f}", "must be near 0.5"],
-        ["Labels shuffled, trees", f"{s['boosting']:.3f}", "must be near 0.5"],
+        ["Labels shuffled, card, 20 times", luck("card"), "0.5 on average"],
+        ["Labels shuffled, trees, 20 times", luck("boosting"), "0.5 on average"],
     ]
     return grid(["Control", "AUC", "What to expect"], rows)
 
