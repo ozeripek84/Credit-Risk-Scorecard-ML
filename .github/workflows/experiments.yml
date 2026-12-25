@@ -1,0 +1,35 @@
+# The heavy runs. The loans are downloaded here, lose their names here, and are not handed on.
+name: experiments
+on:
+  workflow_dispatch:
+    inputs:
+      commands:
+        description: 'scorecard commands, one after the other, separated by ;'
+        required: true
+      foundation:
+        description: 'also install the ready-made table model'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen ${{ inputs.foundation && '--extra foundation' || '' }}
+      - run: uv run --no-sync scorecard download
+      - env:
+          COMMANDS: ${{ inputs.commands }}
+        run: |
+          touch /tmp/start && mkdir -p out
+          IFS=';' read -ra steps <<< "$COMMANDS"
+          for s in "${steps[@]}"; do
+            echo "== $s"; uv run --no-sync scorecard $s
+            find results web -type f -newer /tmp/start | cpio -pdmu out
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: results, path: out, retention-days: 3 }
