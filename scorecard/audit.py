@@ -16,6 +16,7 @@ from .data import AT_APPROVAL, KEEP, PERSONAL, SUSPECT, fetch, hashed_key
 
 COLUMNS = [c for c in AT_APPROVAL + SUSPECT if c != "ApprovalDate"]  # the date is part of the key
 
+GROUPS = {"still running": "EXEMPT", "paid back in between": "PIF", "charged off in between": "CHGOFF"}
 FLAGS = ["RevolverStatus", "CollateralInd"]
 
 
@@ -39,20 +40,22 @@ def plain(t: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out, index=t.index)
 
 
-def compare(old: pd.DataFrame, new: pd.DataFrame) -> dict:
+def same_loans(old: pd.DataFrame, new: pd.DataFrame, end: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """The loans that were running in the old snapshot and are `end` in the new one, in the same order."""
     both = old.index.intersection(new.index)
     a, b = old.loc[both], new.loc[both]
     status = lambda t: t["LoanStatus"].str.replace(" ", "")  # noqa: E731
-    was, now = status(a), status(b)
-    groups = {
-        "still running": was.eq("EXEMPT") & now.eq("EXEMPT"),
-        "paid back in between": was.eq("EXEMPT") & now.eq("PIF"),
-        "charged off in between": was.eq("EXEMPT") & now.eq("CHGOFF"),
-    }
-    out = {"loans": [len(old), len(new)], "loans matched": int(len(both)), "groups": {}}
-    for name, mask in groups.items():
-        x, y = plain(a[mask]), plain(b[mask])
-        out["groups"][name] = {"loans": int(mask.sum())} | {c: round(float((x[c] != y[c]).mean()), 4) for c in COLUMNS}
+    mask = status(a).eq("EXEMPT") & status(b).eq(end)
+    return a[mask], b[mask]
+
+
+def compare(old: pd.DataFrame, new: pd.DataFrame) -> dict:
+    both = int(len(old.index.intersection(new.index)))
+    out = {"loans": [len(old), len(new)], "loans matched": both, "groups": {}}
+    for name, end in GROUPS.items():
+        a, b = same_loans(old, new, end)
+        x, y = plain(a), plain(b)
+        out["groups"][name] = {"loans": len(a)} | {c: round(float((x[c] != y[c]).mean()), 4) for c in COLUMNS}
     return out
 
 
@@ -69,19 +72,24 @@ def whole_years(d: pd.DataFrame) -> dict:
     }
 
 
+def still_whole_years(old: pd.DataFrame, new: pd.DataFrame) -> dict:
+    """Share of the loans whose term is in whole years, in both snapshots."""
+    whole = lambda t: round(float((pd.to_numeric(t["TermInMonths"], errors="coerce") % 12 == 0).mean()), 4)  # noqa: E731
+    out = {}
+    for name, end in GROUPS.items():
+        out[name] = [whole(t) for t in same_loans(old, new, end)]
+    return out
+
+
 def what_term_became(old: pd.DataFrame, new: pd.DataFrame) -> dict:
     """The loans charged off in between: is the new term longer or shorter, and is it near the age at charge-off?"""
-    both = old.index.intersection(new.index)
-    a, b = old.loc[both], new.loc[both]
-    status = lambda t: t["LoanStatus"].str.replace(" ", "")  # noqa: E731
-    mask = status(a).eq("EXEMPT") & status(b).eq("CHGOFF")
-    a, b = a[mask], b[mask]
+    a, b = same_loans(old, new, "CHGOFF")
     was, now = (pd.to_numeric(t["TermInMonths"], errors="coerce") for t in (a, b))
     date = lambda c: pd.to_datetime(b[c], errors="coerce", format="mixed")  # noqa: E731
     age = (date("ChargeOffDate") - date("ApprovalDate")).dt.days / 30.44
     share = lambda m: round(float(m.mean()), 4)  # noqa: E731
     return {
-        "loans": int(mask.sum()),
+        "loans": len(a),
         "shorter": share(now < was),
         "longer": share(now > was),
         "old term within 6 months of the age at charge-off": share((was - age).abs() <= 6),
@@ -91,9 +99,20 @@ def what_term_became(old: pd.DataFrame, new: pd.DataFrame) -> dict:
     }
 
 
+def moves(old: pd.DataFrame, new: pd.DataFrame, columns=("BusinessAge", "BusinessType", "ProcessingMethod")) -> dict:
+    """For the loans charged off in between: from which word to which, and how many."""
+    a, b = same_loans(old, new, "CHGOFF")
+    x, y, out = plain(a), plain(b), {}
+    for c in columns:
+        at = x[c] != y[c]
+        out[c] = (x[c][at].replace("", "(empty)") + " -> " + y[c][at].replace("", "(empty)")).value_counts().to_dict()
+    return out
+
+
 def run() -> dict:
     old, new = keyed(OLD_SNAPSHOT), keyed(SNAPSHOT)
     out = {"old": OLD_SNAPSHOT, "new": SNAPSHOT} | compare(old, new)
+    out |= {"whole years, March and September": still_whole_years(old, new), "moves": moves(old, new)}
     out |= {"charged off in between": what_term_became(old, new), "term in whole years": whole_years(new)}
     (RESULTS / "audit.json").write_text(json.dumps(out, indent=1) + "\n")
     return out

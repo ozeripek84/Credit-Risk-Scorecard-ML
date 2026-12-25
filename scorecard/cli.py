@@ -12,6 +12,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("download", help="fetch the loans (440 MB, no account) and keep them without names")
     sub.add_parser("audit", help="which columns change after a loan went bad?")
     sub.add_parser("tune", help="choose the settings on the loans of 2015 and freeze them")
+    sub.add_parser("doubtful", help="how good are the models without the two doubtful columns? (loans of 2015)")
     sub.add_parser("test", help="the 19 quarters of the test; runs once")
     sub.add_parser("foundation", help="the ready-made table model on a part of the test; runs once")
     sub.add_parser("refused", help="simulation: what if the refused loans are never seen?")
@@ -40,6 +41,8 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(audit.run(), indent=1))
     elif a.command == "tune":
         print(tune.tune(data.load()))
+    elif a.command == "doubtful":
+        print(json.dumps(tune.doubtful(data.load()), indent=1))
     elif a.command == "fairness":
         print(json.dumps(fairness.run(), indent=1))
     elif a.command == "web":

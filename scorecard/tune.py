@@ -8,7 +8,7 @@ from dataclasses import asdict
 import numpy as np
 
 from . import metrics
-from .card import CardSettings, Scorecard
+from .card import WORDS, CardSettings, Scorecard
 from .config import RESULTS, TRAIN_START, VALIDATION, known_until
 from .models import Boosting, BoostSettings, inputs
 
@@ -79,3 +79,21 @@ def tune(d) -> dict:
     (RESULTS / "tuning.json").write_text(json.dumps(about | {"trials": trials}, indent=1) + "\n")
     SETTINGS.write_text(json.dumps({"frozen": True} | best, indent=1) + "\n")
     return best
+
+
+DOUBTFUL = ("business_age", "owner")
+
+
+def doubtful(d) -> dict:
+    """Two columns changed now and then after a charge-off (0.6% of the loans). What are the models without them?"""
+    past, new = known(d, VALIDATION[0]), between(d, *VALIDATION)
+    y, out = past["bad"].to_numpy(), {}
+    for title, gone in (("with", ()), ("without", DOUBTFUL)):
+        words = [c for c in WORDS if c not in gone]
+        x, xn = (inputs(t).drop(columns=list(gone)) for t in (past, new))
+        out[title] = {
+            "card": round(by_quarter(new, Scorecard(words=words).fit(x, y).predict(xn)), 4),
+            "boosting": round(by_quarter(new, Boosting().fit(x, y).predict(xn)), 4),
+        }
+    (RESULTS / "doubtful.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out
