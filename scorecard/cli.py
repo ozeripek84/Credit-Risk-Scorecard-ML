@@ -16,9 +16,20 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("foundation", help="the ready-made table model on a part of the test; runs once")
     sub.add_parser("refused", help="simulation: what if the refused loans are never seen?")
     sub.add_parser("fairness", help="do age and sex leak into a model? (another data set)")
+    sub.add_parser("web", help="write web/model.json: the card and small trees, for the browser and the service")
+    sub.add_parser("serve", help="start the web service on port 8000")
+    q = sub.add_parser("quality", help="ends with exit code 1 when the card got worse")
+    q.add_argument("--floor", type=float, required=True)
+    r = sub.add_parser("report", help="write README.md and the papers from the result files")
+    r.add_argument("--check", action="store_true", help="write nothing; exit code 1 when a page differs")
     a = p.parse_args(argv)
 
-    from . import audit, config, data, fairness, measure, refused, tune
+    if a.command == "serve":
+        import uvicorn
+
+        return uvicorn.run("scorecard.service:app", port=8000)
+
+    from . import audit, config, data, fairness, measure, quality, refused, report, tune, webmodel
 
     config.RESULTS.mkdir(exist_ok=True)
 
@@ -31,6 +42,16 @@ def main(argv: list[str] | None = None) -> None:
         print(tune.tune(data.load()))
     elif a.command == "fairness":
         print(json.dumps(fairness.run(), indent=1))
+    elif a.command == "web":
+        got = webmodel.write(data.load(), tune.settings())
+        (config.RESULTS / "web.json").write_text(json.dumps(got, indent=1) + "\n")
+        print(json.dumps(got, indent=1))
+    elif a.command == "quality":
+        if not quality.check(data.load(), a.floor):
+            raise SystemExit("below the floor")
+    elif a.command == "report":
+        if not report.build(check=a.check):
+            raise SystemExit(1)
     elif a.command in ("test", "foundation", "refused"):
         run = {"test": measure.run, "foundation": measure.foundation, "refused": refused.run}[a.command]
         print(json.dumps(run(data.load()), indent=1)[:4000])

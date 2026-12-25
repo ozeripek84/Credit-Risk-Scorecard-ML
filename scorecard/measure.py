@@ -30,6 +30,14 @@ COMPARISONS = [
 WITH_FOUNDATION = [("TabICLv2", "boosting, 10,000 loans"), ("TabICLv2", "boosting")]
 
 
+# an invented application, for the page that shows the reasons
+EXAMPLE = {
+    "amount": 150_000.0, "guaranteed": 0.85, "rate_gap": 1.0, "jobs": 2.0, "fixed_rate": "no", "revolving": "no",
+    "collateral": "yes", "franchise": "no", "owner": "corporation", "business_age": "startup",
+    "programme": "general", "sector": "food and hotels", "state": "FL",
+}  # fmt: skip
+
+
 class Draws:
     """The same redrawn loans for every model: weights of the loans in each quarter."""
 
@@ -186,6 +194,16 @@ def reasons(new: pd.DataFrame, first: dict, fs: dict) -> dict:
     }
 
 
+def example(first: dict) -> dict:
+    """One invented application: both chances, and what speaks most against it in each model."""
+    x, out = inputs(pd.DataFrame([EXAMPLE])), {"application": EXAMPLE}
+    for m in ("card", "boosting"):
+        against = first[m].against(x).iloc[0].sort_values(ascending=False, kind="stable")
+        top = {c: round(float(v), 3) for c, v in against.head(3).items() if v > 0}
+        out[m] = {"chance": round(float(first[m].predict(x)[0]), 5), "against": top}
+    return out | {"score": int(first["card"].score(x)[0])}
+
+
 def leaks(d, new, chosen, draws) -> dict:
     """What a study gets that reads a column written after the loan went bad, and what a random split gives."""
     past, s = known(d, TEST[0]), BoostSettings(**chosen["boosting"])
@@ -244,6 +262,7 @@ def run(d: pd.DataFrame) -> dict:
         "comparisons": compared(new, fs, draws, aucs, COMPARISONS),
         "quarters": over_time(d, new, fs, first, draws, aucs),
         "reasons": reasons(new, first, fs),
+        "example": example(first),
         "leaks": leaks(d, new, chosen, draws),
         "labels shuffled": shuffled(d, chosen),
         "costs": costs,
