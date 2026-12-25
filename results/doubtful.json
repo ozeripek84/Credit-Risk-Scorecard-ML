@@ -1,0 +1,10 @@
+{
+ "with": {
+  "card": 0.7125,
+  "boosting": 0.7046
+ },
+ "without": {
+  "card": 0.7089,
+  "boosting": 0.7026
+ }
+}

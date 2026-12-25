@@ -1,0 +1,119 @@
+{
+ "old": "260331",
+ "new": "260930",
+ "loans": [
+  824820,
+  851120
+ ],
+ "loans matched": 789227,
+ "groups": {
+  "still running": {
+   "loans": 222051,
+   "GrossApproval": 0.0,
+   "SBAGuaranteedApproval": 0.0003,
+   "InitialInterestRate": 0.0,
+   "FixedorVariableInterestInd": 0.0,
+   "RevolverStatus": 0.0017,
+   "CollateralInd": 0.0001,
+   "BusinessType": 0.0002,
+   "BusinessAge": 0.0003,
+   "ProcessingMethod": 0.0032,
+   "NaicsCode": 0.0002,
+   "FranchiseCode": 0.0001,
+   "ProjectState": 0.0,
+   "JobsSupported": 0.0001,
+   "TermInMonths": 0.0156
+  },
+  "paid back in between": {
+   "loans": 15167,
+   "GrossApproval": 0.0,
+   "SBAGuaranteedApproval": 0.0002,
+   "InitialInterestRate": 0.0,
+   "FixedorVariableInterestInd": 0.0,
+   "RevolverStatus": 0.0008,
+   "CollateralInd": 0.0001,
+   "BusinessType": 0.0003,
+   "BusinessAge": 0.0,
+   "ProcessingMethod": 0.0067,
+   "NaicsCode": 0.0001,
+   "FranchiseCode": 0.0,
+   "ProjectState": 0.0,
+   "JobsSupported": 0.0,
+   "TermInMonths": 0.0154
+  },
+  "charged off in between": {
+   "loans": 2828,
+   "GrossApproval": 0.0,
+   "SBAGuaranteedApproval": 0.0028,
+   "InitialInterestRate": 0.0,
+   "FixedorVariableInterestInd": 0.0,
+   "RevolverStatus": 0.0025,
+   "CollateralInd": 0.0,
+   "BusinessType": 0.0057,
+   "BusinessAge": 0.0057,
+   "ProcessingMethod": 0.005,
+   "NaicsCode": 0.0018,
+   "FranchiseCode": 0.0004,
+   "ProjectState": 0.0,
+   "JobsSupported": 0.0,
+   "TermInMonths": 0.1913
+  }
+ },
+ "whole years, March and September": {
+  "still running": [
+   0.8712,
+   0.861
+  ],
+  "paid back in between": [
+   0.8691,
+   0.8577
+  ],
+  "charged off in between": [
+   0.6528,
+   0.5067
+  ]
+ },
+ "moves": {
+  "BusinessAge": {
+   "UNANSWERED -> (empty)": 16
+  },
+  "BusinessType": {
+   "INDIVIDUAL -> CORPORATION": 7,
+   "CORPORATION -> (empty)": 3,
+   "PARTNERSHIP -> CORPORATION": 3,
+   "CORPORATION -> INDIVIDUAL": 2,
+   "INDIVIDUAL -> PARTNERSHIP": 1
+  },
+  "ProcessingMethod": {
+   "PREFERRED LENDERS PROGRAM -> SBA EXPRESS PROGRAM": 7,
+   "STANDARD ASSET BASE WORKING CAPITAL LINE OF CREDIT (CAPLINE) -> WORKING CAPITAL CAPLINE": 4,
+   "CONTRACT LOAN LINE OF CREDIT (CAPLINE) -> CONTRACT CAPLINE": 3
+  }
+ },
+ "charged off in between": {
+  "loans": 2828,
+  "shorter": 0.1892,
+  "longer": 0.0021,
+  "old term within 6 months of the age at charge-off": 0.0555,
+  "new term within 6 months of the age at charge-off": 0.0622,
+  "median term, old and new": [
+   120.0,
+   98.0
+  ],
+  "median age at charge-off": 56.6
+ },
+ "term in whole years": {
+  "PIF": {
+   "loans": 427022,
+   "whole years": 0.868
+  },
+  "EXEMPT": {
+   "loans": 264286,
+   "whole years": 0.8685
+  },
+  "CHGOFF": {
+   "loans": 39678,
+   "whole years": 0.1487
+  }
+ }
+}
