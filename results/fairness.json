@@ -1,0 +1,158 @@
+{
+ "people": 30000,
+ "bad": 0.2212,
+ "models": {
+  "card": {
+   "auc": 0.7653,
+   "groups": {
+    "women": {
+     "people": 18112,
+     "bad": 0.2078,
+     "approved": 0.8115,
+     "refused although good": 0.1079,
+     "auc": 0.7654,
+     "expected to seen": 1.036
+    },
+    "men": {
+     "people": 11888,
+     "bad": 0.2417,
+     "approved": 0.7825,
+     "refused although good": 0.1226,
+     "auc": 0.764,
+     "expected to seen": 0.9595
+    },
+    "under 30": {
+     "people": 9618,
+     "bad": 0.2284,
+     "approved": 0.7782,
+     "refused although good": 0.1279,
+     "auc": 0.7709,
+     "expected to seen": 1.0576
+    },
+    "30 and older": {
+     "people": 20382,
+     "bad": 0.2178,
+     "approved": 0.8103,
+     "refused although good": 0.1069,
+     "auc": 0.7633,
+     "expected to seen": 0.9758
+    }
+   }
+  },
+  "boosting": {
+   "auc": 0.7819,
+   "groups": {
+    "women": {
+     "people": 18112,
+     "bad": 0.2078,
+     "approved": 0.8154,
+     "refused although good": 0.1027,
+     "auc": 0.7819,
+     "expected to seen": 1.0264
+    },
+    "men": {
+     "people": 11888,
+     "bad": 0.2417,
+     "approved": 0.7765,
+     "refused although good": 0.1242,
+     "auc": 0.7801,
+     "expected to seen": 0.9628
+    },
+    "under 30": {
+     "people": 9618,
+     "bad": 0.2284,
+     "approved": 0.7768,
+     "refused although good": 0.1255,
+     "auc": 0.7853,
+     "expected to seen": 1.0389
+    },
+    "30 and older": {
+     "people": 20382,
+     "bad": 0.2178,
+     "approved": 0.811,
+     "refused although good": 0.1042,
+     "auc": 0.7806,
+     "expected to seen": 0.979
+    }
+   }
+  },
+  "boosting that sees sex and age": {
+   "auc": 0.7823,
+   "groups": {
+    "women": {
+     "people": 18112,
+     "bad": 0.2078,
+     "approved": 0.8207,
+     "refused although good": 0.0976,
+     "auc": 0.7818,
+     "expected to seen": 1.0051
+    },
+    "men": {
+     "people": 11888,
+     "bad": 0.2417,
+     "approved": 0.7685,
+     "refused although good": 0.1311,
+     "auc": 0.7804,
+     "expected to seen": 0.9898
+    },
+    "under 30": {
+     "people": 9618,
+     "bad": 0.2284,
+     "approved": 0.7905,
+     "refused although good": 0.1148,
+     "auc": 0.7842,
+     "expected to seen": 1.0042
+    },
+    "30 and older": {
+     "people": 20382,
+     "bad": 0.2178,
+     "approved": 0.8045,
+     "refused although good": 0.1086,
+     "auc": 0.7813,
+     "expected to seen": 0.9957
+    }
+   }
+  },
+  "boosting, made unfair on purpose": {
+   "auc": 0.7715,
+   "groups": {
+    "women": {
+     "people": 18112,
+     "bad": 0.2078,
+     "approved": 0.7741,
+     "refused although good": 0.139,
+     "auc": 0.7819,
+     "expected to seen": 1.5395
+    },
+    "men": {
+     "people": 11888,
+     "bad": 0.2417,
+     "approved": 0.8395,
+     "refused although good": 0.0757,
+     "auc": 0.7801,
+     "expected to seen": 0.9628
+    },
+    "under 30": {
+     "people": 9618,
+     "bad": 0.2284,
+     "approved": 0.774,
+     "refused although good": 0.1308,
+     "auc": 0.7789,
+     "expected to seen": 1.3704
+    },
+    "30 and older": {
+     "people": 20382,
+     "bad": 0.2178,
+     "approved": 0.8123,
+     "refused although good": 0.107,
+     "auc": 0.7684,
+     "expected to seen": 1.25
+    }
+   }
+  }
+ },
+ "guessing from the other inputs, auc": {
+  "women": 0.6024,
+  "under 30": 0.6573
+ }
+}

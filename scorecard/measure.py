@@ -294,6 +294,34 @@ def run(d: pd.DataFrame) -> dict:
     return out
 
 
+def afterwards(d: pd.DataFrame, shuffles: int = 20) -> dict:
+    """Two questions that came up after the test was read. Nothing is chosen with the answers.
+
+    Is the win of the trees different from zero in each year? And is 0.46 with shuffled labels just luck?
+    """
+    chosen = settings()
+    new, past = between(d, *TEST).reset_index(drop=True), known(d, TEST[0])
+    draws, rng = Draws(new), np.random.default_rng(1)
+    fs, _, _ = forecasts(d, new, chosen)
+    aucs = draws.aucs(fs)
+    year = np.array([q[:4] for q in draws.quarters])
+    pairs = {
+        "trained once": ("boosting", "card"),
+        "trained once, fixed directions": ("boosting, directed", "card"),
+        "every year": ("boosting" + AGAIN, "card" + AGAIN),
+    }
+    out = {"win by year": {}, "labels shuffled": {}}
+    for y in np.unique(year):
+        out["win by year"][y] = {t: interval((aucs[a] - aucs[b])[:, year == y].mean(1)) for t, (a, b) in pairs.items()}
+    x, xn, y = inputs(past), inputs(new), past["bad"].to_numpy()
+    for m in ("card", "boosting"):
+        got = [metrics.auc(draws.y, make(m, chosen).fit(x, rng.permutation(y)).predict(xn)) for _ in range(shuffles)]
+        out["labels shuffled"][m] = {"times": shuffles, "mean": round(float(np.mean(got)), 4)}
+        out["labels shuffled"][m] |= {"lowest": round(min(got), 4), "highest": round(max(got), 4)}
+    (RESULTS / "afterwards.json").write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
 def foundation(d: pd.DataFrame, good_per_quarter: int = 1000) -> dict:
     """TabICLv2 is slow, so it is asked about every bad loan and 1,000 good ones per quarter. The AUC allows that."""
     chosen = settings()

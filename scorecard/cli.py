@@ -14,6 +14,7 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("tune", help="choose the settings on the loans of 2015 and freeze them")
     sub.add_parser("doubtful", help="how good are the models without the two doubtful columns? (loans of 2015)")
     sub.add_parser("test", help="the 19 quarters of the test; runs once")
+    sub.add_parser("afterwards", help="two questions that came up after the test was read")
     sub.add_parser("foundation", help="the ready-made table model on a part of the test; runs once")
     sub.add_parser("refused", help="simulation: what if the refused loans are never seen?")
     sub.add_parser("fairness", help="do age and sex leak into a model? (another data set)")
@@ -55,8 +56,13 @@ def main(argv: list[str] | None = None) -> None:
     elif a.command == "report":
         if not report.build(check=a.check):
             raise SystemExit(1)
-    elif a.command in ("test", "foundation", "refused"):
-        run = {"test": measure.run, "foundation": measure.foundation, "refused": refused.run}[a.command]
+    elif a.command in ("test", "afterwards", "foundation", "refused"):
+        run = {
+            "test": measure.run,
+            "afterwards": measure.afterwards,
+            "foundation": measure.foundation,
+            "refused": refused.run,
+        }[a.command]
         print(json.dumps(run(data.load()), indent=1)[:4000])
 
 

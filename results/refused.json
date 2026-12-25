@@ -1,0 +1,46 @@
+{
+ "refused in the past": 0.4499,
+ "refused in the test": 0.2557,
+ "bad among the refused": 0.0329,
+ "bad among the approved": 0.01063,
+ "let in": 6138,
+ "let in, bad": 174,
+ "models": {
+  "card, learned from everyone": {
+   "auc, everyone": 0.7669,
+   "auc, the refused": 0.6886,
+   "expected to seen, the refused": 0.9264,
+   "expected to seen, the approved": 0.6224
+  },
+  "card, learned only from the approved": {
+   "auc, everyone": 0.7424,
+   "auc, the refused": 0.5975,
+   "expected to seen, the refused": 0.5029,
+   "expected to seen, the approved": 0.7879
+  },
+  "card, approved, and 5% of the refused let in": {
+   "auc, everyone": 0.7511,
+   "auc, the refused": 0.6545,
+   "expected to seen, the refused": 0.8484,
+   "expected to seen, the approved": 0.6133
+  },
+  "boosting, learned from everyone": {
+   "auc, everyone": 0.7856,
+   "auc, the refused": 0.6977,
+   "expected to seen, the refused": 0.6925,
+   "expected to seen, the approved": 0.8109
+  },
+  "boosting, learned only from the approved": {
+   "auc, everyone": 0.7504,
+   "auc, the refused": 0.6178,
+   "expected to seen, the refused": 0.5102,
+   "expected to seen, the approved": 0.8478
+  },
+  "boosting, approved, and 5% of the refused let in": {
+   "auc, everyone": 0.7359,
+   "auc, the refused": 0.576,
+   "expected to seen, the refused": 0.5991,
+   "expected to seen, the approved": 0.7445
+  }
+ }
+}

@@ -63,6 +63,8 @@ def train(d: pd.DataFrame, chosen: dict) -> dict:
         "inputs": INPUTS,
         "limits": {c: [round(float(v), 2) for v in past[c].quantile([0.001, 0.5, 0.999])] for c in NUMBERS},
         "words": {c: trees.words[c] for c in WORDS},
+        # below the second value lie the riskiest 20% of the training loans
+        "scores": [int(v) for v in np.quantile(card.score(x), [0.01, 0.2, 0.5, 0.99])],
         "usual share of bad loans": round(float(y.mean()), 5),
         "card": {"start": card.start, "base": BASE, "odds": ODDS, "factor": float(FACTOR), "rules": rules},
         "trees": flat(trees.model.booster_),

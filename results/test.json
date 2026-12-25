@@ -1,0 +1,1877 @@
+{
+ "training": {
+  "loans": 279242,
+  "bad": 4443,
+  "share": 0.01591
+ },
+ "test": {
+  "loans": 207794,
+  "bad": 3392,
+  "share": 0.01632,
+  "lent": 114324565700,
+  "charged off": 405227841
+ },
+ "models": {
+  "one rule": {
+   "auc": [
+    0.7199,
+    0.7113,
+    0.7284
+   ],
+   "expected to seen": 0.7671,
+   "ece": 0.00506,
+   "log loss": 0.07836,
+   "bad among approved": 0.01162,
+   "charged off among approved": 372510011,
+   "lent": 113115333600
+  },
+  "card, every year": {
+   "auc": [
+    0.78,
+    0.7717,
+    0.7881
+   ],
+   "expected to seen": 0.8966,
+   "ece": 0.00191,
+   "log loss": 0.07477,
+   "bad among approved": 0.00946,
+   "charged off among approved": 311537660,
+   "lent": 111744334600
+  },
+  "card": {
+   "auc": [
+    0.7669,
+    0.7585,
+    0.7753
+   ],
+   "expected to seen": 0.7791,
+   "ece": 0.00368,
+   "log loss": 0.0763,
+   "bad among approved": 0.00983,
+   "charged off among approved": 327539702,
+   "lent": 112185534700
+  },
+  "boosting, every year": {
+   "auc": [
+    0.7956,
+    0.7872,
+    0.8037
+   ],
+   "expected to seen": 0.8715,
+   "ece": 0.00255,
+   "log loss": 0.07408,
+   "bad among approved": 0.00919,
+   "charged off among approved": 289166509,
+   "lent": 111045730900
+  },
+  "boosting": {
+   "auc": [
+    0.7856,
+    0.777,
+    0.794
+   ],
+   "expected to seen": 0.7499,
+   "ece": 0.00443,
+   "log loss": 0.07557,
+   "bad among approved": 0.00953,
+   "charged off among approved": 306371518,
+   "lent": 111558497300
+  },
+  "boosting, directed": {
+   "auc": [
+    0.7895,
+    0.7807,
+    0.798
+   ],
+   "expected to seen": 0.7955,
+   "ece": 0.00363,
+   "log loss": 0.07505,
+   "bad among approved": 0.00931,
+   "charged off among approved": 299783010,
+   "lent": 111498134200
+  },
+  "boosting, 10,000 loans": {
+   "auc": [
+    0.7758,
+    0.7673,
+    0.7842
+   ],
+   "expected to seen": 0.754,
+   "ece": 0.00461,
+   "log loss": 0.07623,
+   "bad among approved": 0.00979,
+   "charged off among approved": 316587245,
+   "lent": 111889089500
+  }
+ },
+ "comparisons": [
+  {
+   "a": "boosting",
+   "b": "card",
+   "auc": [
+    0.0187,
+    0.0138,
+    0.0232
+   ],
+   "charged off": [
+    -21168184.0,
+    -26726714.0,
+    -15795181.0
+   ]
+  },
+  {
+   "a": "boosting, every year",
+   "b": "card, every year",
+   "auc": [
+    0.0156,
+    0.0111,
+    0.02
+   ],
+   "charged off": [
+    -22371151.0,
+    -27850940.0,
+    -16999136.0
+   ]
+  },
+  {
+   "a": "boosting",
+   "b": "boosting, directed",
+   "auc": [
+    -0.0039,
+    -0.0053,
+    -0.0026
+   ],
+   "charged off": [
+    6588508.0,
+    3708376.0,
+    9851792.0
+   ]
+  },
+  {
+   "a": "card, every year",
+   "b": "card",
+   "auc": [
+    0.013,
+    0.0107,
+    0.0156
+   ],
+   "charged off": [
+    -16002042.0,
+    -20149008.0,
+    -12205858.0
+   ]
+  },
+  {
+   "a": "boosting, every year",
+   "b": "boosting",
+   "auc": [
+    0.01,
+    0.0078,
+    0.0126
+   ],
+   "charged off": [
+    -17205009.0,
+    -21926126.0,
+    -12704394.0
+   ]
+  }
+ ],
+ "quarters": [
+  {
+   "quarter": "2019Q1",
+   "loans": 10084,
+   "bad": 149,
+   "known on": "2022-03-31",
+   "psi of inputs": {
+    "amount": 0.0339,
+    "guaranteed": 0.3013,
+    "rate_gap": 0.3515,
+    "jobs": 0.0113,
+    "fixed_rate": 0.0003,
+    "revolving": 0.0054,
+    "collateral": 0.0006,
+    "franchise": 0.0395,
+    "owner": 0.0378,
+    "business_age": 1.5569,
+    "programme": 0.2822,
+    "sector": 0.0424,
+    "state": 0.0502
+   },
+   "psi of the raw rate": 2.0719,
+   "psi of the score": {
+    "card": 0.0309,
+    "boosting": 0.0168
+   },
+   "card": {
+    "auc": 0.7247,
+    "expected to seen": 0.9858
+   },
+   "boosting": {
+    "auc": 0.743,
+    "expected to seen": 0.8962
+   },
+   "card, every year": {
+    "auc": 0.7247,
+    "expected to seen": 0.9858
+   },
+   "boosting, every year": {
+    "auc": 0.743,
+    "expected to seen": 0.8962
+   }
+  },
+  {
+   "quarter": "2019Q2",
+   "loans": 12239,
+   "bad": 198,
+   "known on": "2022-06-30",
+   "psi of inputs": {
+    "amount": 0.028,
+    "guaranteed": 0.2618,
+    "rate_gap": 0.4644,
+    "jobs": 0.0166,
+    "fixed_rate": 0.0,
+    "revolving": 0.0027,
+    "collateral": 0.0,
+    "franchise": 0.025,
+    "owner": 0.0359,
+    "business_age": 1.5862,
+    "programme": 0.2516,
+    "sector": 0.0409,
+    "state": 0.0516
+   },
+   "psi of the raw rate": 1.9264,
+   "psi of the score": {
+    "card": 0.0247,
+    "boosting": 0.0186
+   },
+   "card": {
+    "auc": 0.72,
+    "expected to seen": 0.8982
+   },
+   "boosting": {
+    "auc": 0.7306,
+    "expected to seen": 0.8168
+   },
+   "card, every year": {
+    "auc": 0.72,
+    "expected to seen": 0.8982
+   },
+   "boosting, every year": {
+    "auc": 0.7306,
+    "expected to seen": 0.8168
+   }
+  },
+  {
+   "quarter": "2019Q3",
+   "loans": 11806,
+   "bad": 175,
+   "known on": "2022-09-30",
+   "psi of inputs": {
+    "amount": 0.0358,
+    "guaranteed": 0.2791,
+    "rate_gap": 0.2647,
+    "jobs": 0.0124,
+    "fixed_rate": 0.0,
+    "revolving": 0.0046,
+    "collateral": 0.003,
+    "franchise": 0.0573,
+    "owner": 0.0426,
+    "business_age": 1.7409,
+    "programme": 0.3031,
+    "sector": 0.0503,
+    "state": 0.0511
+   },
+   "psi of the raw rate": 1.5351,
+   "psi of the score": {
+    "card": 0.0504,
+    "boosting": 0.0269
+   },
+   "card": {
+    "auc": 0.7267,
+    "expected to seen": 0.9728
+   },
+   "boosting": {
+    "auc": 0.7769,
+    "expected to seen": 0.8633
+   },
+   "card, every year": {
+    "auc": 0.7267,
+    "expected to seen": 0.9728
+   },
+   "boosting, every year": {
+    "auc": 0.7769,
+    "expected to seen": 0.8633
+   }
+  },
+  {
+   "quarter": "2019Q4",
+   "loans": 10392,
+   "bad": 109,
+   "known on": "2022-12-31",
+   "psi of inputs": {
+    "amount": 0.0474,
+    "guaranteed": 0.3137,
+    "rate_gap": 0.3697,
+    "jobs": 0.0152,
+    "fixed_rate": 0.0001,
+    "revolving": 0.0077,
+    "collateral": 0.0066,
+    "franchise": 0.0407,
+    "owner": 0.0423,
+    "business_age": 1.8016,
+    "programme": 0.3114,
+    "sector": 0.0352,
+    "state": 0.0556
+   },
+   "psi of the raw rate": 1.0474,
+   "psi of the score": {
+    "card": 0.0602,
+    "boosting": 0.0425
+   },
+   "card": {
+    "auc": 0.7945,
+    "expected to seen": 1.3237
+   },
+   "boosting": {
+    "auc": 0.8266,
+    "expected to seen": 1.1673
+   },
+   "card, every year": {
+    "auc": 0.7945,
+    "expected to seen": 1.3237
+   },
+   "boosting, every year": {
+    "auc": 0.8266,
+    "expected to seen": 1.1673
+   }
+  },
+  {
+   "quarter": "2020Q1",
+   "loans": 8765,
+   "bad": 101,
+   "known on": "2023-03-31",
+   "psi of inputs": {
+    "amount": 0.0269,
+    "guaranteed": 0.2776,
+    "rate_gap": 0.4025,
+    "jobs": 0.018,
+    "fixed_rate": 0.0017,
+    "revolving": 0.0011,
+    "collateral": 0.0118,
+    "franchise": 0.0322,
+    "owner": 0.0436,
+    "business_age": 1.6234,
+    "programme": 0.2461,
+    "sector": 0.0494,
+    "state": 0.043
+   },
+   "psi of the raw rate": 0.8543,
+   "psi of the score": {
+    "card": 0.0342,
+    "boosting": 0.0222
+   },
+   "card": {
+    "auc": 0.7384,
+    "expected to seen": 1.2522
+   },
+   "boosting": {
+    "auc": 0.7834,
+    "expected to seen": 1.1144
+   },
+   "card, every year": {
+    "auc": 0.7481,
+    "expected to seen": 1.3393
+   },
+   "boosting, every year": {
+    "auc": 0.787,
+    "expected to seen": 1.2375
+   }
+  },
+  {
+   "quarter": "2020Q2",
+   "loans": 6935,
+   "bad": 48,
+   "known on": "2023-06-30",
+   "psi of inputs": {
+    "amount": 0.073,
+    "guaranteed": 0.269,
+    "rate_gap": 0.7082,
+    "jobs": 0.0039,
+    "fixed_rate": 0.0138,
+    "revolving": 0.0137,
+    "collateral": 0.0229,
+    "franchise": 0.0446,
+    "owner": 0.0401,
+    "business_age": 0.9597,
+    "programme": 0.3037,
+    "sector": 0.0372,
+    "state": 0.06
+   },
+   "psi of the raw rate": 0.1878,
+   "psi of the score": {
+    "card": 0.1716,
+    "boosting": 0.1459
+   },
+   "card": {
+    "auc": 0.8056,
+    "expected to seen": 1.5925
+   },
+   "boosting": {
+    "auc": 0.8527,
+    "expected to seen": 1.4732
+   },
+   "card, every year": {
+    "auc": 0.83,
+    "expected to seen": 1.7014
+   },
+   "boosting, every year": {
+    "auc": 0.8619,
+    "expected to seen": 1.6113
+   }
+  },
+  {
+   "quarter": "2020Q3",
+   "loans": 10372,
+   "bad": 41,
+   "known on": "2023-09-30",
+   "psi of inputs": {
+    "amount": 0.3006,
+    "guaranteed": 0.3973,
+    "rate_gap": 0.5822,
+    "jobs": 0.0122,
+    "fixed_rate": 0.0144,
+    "revolving": 0.1292,
+    "collateral": 0.1408,
+    "franchise": 0.0636,
+    "owner": 0.0427,
+    "business_age": 1.6575,
+    "programme": 0.5343,
+    "sector": 0.0559,
+    "state": 0.0892
+   },
+   "psi of the raw rate": 0.4544,
+   "psi of the score": {
+    "card": 0.3048,
+    "boosting": 0.1768
+   },
+   "card": {
+    "auc": 0.7808,
+    "expected to seen": 2.2766
+   },
+   "boosting": {
+    "auc": 0.8197,
+    "expected to seen": 2.5324
+   },
+   "card, every year": {
+    "auc": 0.7991,
+    "expected to seen": 2.5049
+   },
+   "boosting, every year": {
+    "auc": 0.8303,
+    "expected to seen": 2.8072
+   }
+  },
+  {
+   "quarter": "2020Q4",
+   "loans": 7613,
+   "bad": 60,
+   "known on": "2023-12-31",
+   "psi of inputs": {
+    "amount": 0.1766,
+    "guaranteed": 0.2775,
+    "rate_gap": 0.2167,
+    "jobs": 0.0026,
+    "fixed_rate": 0.0007,
+    "revolving": 0.0398,
+    "collateral": 0.054,
+    "franchise": 0.0616,
+    "owner": 0.0518,
+    "business_age": 1.436,
+    "programme": 0.3878,
+    "sector": 0.0421,
+    "state": 0.0518
+   },
+   "psi of the raw rate": 0.2462,
+   "psi of the score": {
+    "card": 0.1535,
+    "boosting": 0.078
+   },
+   "card": {
+    "auc": 0.7971,
+    "expected to seen": 1.4865
+   },
+   "boosting": {
+    "auc": 0.8381,
+    "expected to seen": 1.4961
+   },
+   "card, every year": {
+    "auc": 0.8223,
+    "expected to seen": 1.6186
+   },
+   "boosting, every year": {
+    "auc": 0.8463,
+    "expected to seen": 1.6985
+   }
+  },
+  {
+   "quarter": "2021Q1",
+   "loans": 8549,
+   "bad": 57,
+   "known on": "2024-03-31",
+   "psi of inputs": {
+    "amount": 0.2305,
+    "guaranteed": 1.7508,
+    "rate_gap": 0.5631,
+    "jobs": 0.0394,
+    "fixed_rate": 0.0016,
+    "revolving": 0.0586,
+    "collateral": 0.0693,
+    "franchise": 0.0836,
+    "owner": 0.0621,
+    "business_age": 1.4957,
+    "programme": 0.4738,
+    "sector": 0.039,
+    "state": 0.0588
+   },
+   "psi of the raw rate": 0.359,
+   "psi of the score": {
+    "card": 0.3286,
+    "boosting": 0.1253
+   },
+   "card": {
+    "auc": 0.8149,
+    "expected to seen": 1.4009
+   },
+   "boosting": {
+    "auc": 0.8484,
+    "expected to seen": 1.5264
+   },
+   "card, every year": {
+    "auc": 0.8413,
+    "expected to seen": 1.7735
+   },
+   "boosting, every year": {
+    "auc": 0.8598,
+    "expected to seen": 1.9209
+   }
+  },
+  {
+   "quarter": "2021Q2",
+   "loans": 12084,
+   "bad": 77,
+   "known on": "2024-06-30",
+   "psi of inputs": {
+    "amount": 0.2731,
+    "guaranteed": 2.1571,
+    "rate_gap": 0.2801,
+    "jobs": 0.036,
+    "fixed_rate": 0.0009,
+    "revolving": 0.0482,
+    "collateral": 0.0733,
+    "franchise": 0.0534,
+    "owner": 0.0598,
+    "business_age": 1.326,
+    "programme": 0.4763,
+    "sector": 0.0309,
+    "state": 0.0527
+   },
+   "psi of the raw rate": 0.4355,
+   "psi of the score": {
+    "card": 0.356,
+    "boosting": 0.1534
+   },
+   "card": {
+    "auc": 0.8181,
+    "expected to seen": 1.4227
+   },
+   "boosting": {
+    "auc": 0.8298,
+    "expected to seen": 1.5475
+   },
+   "card, every year": {
+    "auc": 0.8322,
+    "expected to seen": 1.7602
+   },
+   "boosting, every year": {
+    "auc": 0.8463,
+    "expected to seen": 1.8871
+   }
+  },
+  {
+   "quarter": "2021Q3",
+   "loans": 16928,
+   "bad": 136,
+   "known on": "2024-09-30",
+   "psi of inputs": {
+    "amount": 0.4491,
+    "guaranteed": 2.1805,
+    "rate_gap": 0.35,
+    "jobs": 0.0791,
+    "fixed_rate": 0.0043,
+    "revolving": 0.0764,
+    "collateral": 0.1588,
+    "franchise": 0.0861,
+    "owner": 0.0836,
+    "business_age": 1.4011,
+    "programme": 0.6401,
+    "sector": 0.026,
+    "state": 0.0591
+   },
+   "psi of the raw rate": 0.4879,
+   "psi of the score": {
+    "card": 0.4339,
+    "boosting": 0.2266
+   },
+   "card": {
+    "auc": 0.7741,
+    "expected to seen": 1.0392
+   },
+   "boosting": {
+    "auc": 0.7903,
+    "expected to seen": 1.1377
+   },
+   "card, every year": {
+    "auc": 0.8018,
+    "expected to seen": 1.3285
+   },
+   "boosting, every year": {
+    "auc": 0.804,
+    "expected to seen": 1.3843
+   }
+  },
+  {
+   "quarter": "2021Q4",
+   "loans": 7792,
+   "bad": 117,
+   "known on": "2024-12-31",
+   "psi of inputs": {
+    "amount": 0.0602,
+    "guaranteed": 0.3434,
+    "rate_gap": 0.3118,
+    "jobs": 0.0076,
+    "fixed_rate": 0.0059,
+    "revolving": 0.0034,
+    "collateral": 0.0503,
+    "franchise": 0.0391,
+    "owner": 0.0546,
+    "business_age": 1.2933,
+    "programme": 0.2614,
+    "sector": 0.0494,
+    "state": 0.0592
+   },
+   "psi of the raw rate": 0.195,
+   "psi of the score": {
+    "card": 0.0458,
+    "boosting": 0.0112
+   },
+   "card": {
+    "auc": 0.7565,
+    "expected to seen": 0.9566
+   },
+   "boosting": {
+    "auc": 0.7678,
+    "expected to seen": 0.9045
+   },
+   "card, every year": {
+    "auc": 0.7786,
+    "expected to seen": 1.1379
+   },
+   "boosting, every year": {
+    "auc": 0.7815,
+    "expected to seen": 1.0679
+   }
+  },
+  {
+   "quarter": "2022Q1",
+   "loans": 10088,
+   "bad": 145,
+   "known on": "2025-03-31",
+   "psi of inputs": {
+    "amount": 0.1116,
+    "guaranteed": 0.3925,
+    "rate_gap": 0.3239,
+    "jobs": 0.0337,
+    "fixed_rate": 0.0134,
+    "revolving": 0.009,
+    "collateral": 0.0595,
+    "franchise": 0.0658,
+    "owner": 0.0679,
+    "business_age": 1.3218,
+    "programme": 0.3591,
+    "sector": 0.0422,
+    "state": 0.0679
+   },
+   "psi of the raw rate": 0.1801,
+   "psi of the score": {
+    "card": 0.0929,
+    "boosting": 0.0398
+   },
+   "card": {
+    "auc": 0.7798,
+    "expected to seen": 0.8914
+   },
+   "boosting": {
+    "auc": 0.8037,
+    "expected to seen": 0.863
+   },
+   "card, every year": {
+    "auc": 0.7989,
+    "expected to seen": 1.0514
+   },
+   "boosting, every year": {
+    "auc": 0.818,
+    "expected to seen": 1.0289
+   }
+  },
+  {
+   "quarter": "2022Q2",
+   "loans": 11903,
+   "bad": 237,
+   "known on": "2025-06-30",
+   "psi of inputs": {
+    "amount": 0.1034,
+    "guaranteed": 0.4026,
+    "rate_gap": 0.2015,
+    "jobs": 0.0279,
+    "fixed_rate": 0.0161,
+    "revolving": 0.0046,
+    "collateral": 0.0179,
+    "franchise": 0.0447,
+    "owner": 0.0632,
+    "business_age": 1.1764,
+    "programme": 0.3732,
+    "sector": 0.0468,
+    "state": 0.0731
+   },
+   "psi of the raw rate": 0.3679,
+   "psi of the score": {
+    "card": 0.0634,
+    "boosting": 0.0193
+   },
+   "card": {
+    "auc": 0.7366,
+    "expected to seen": 0.6879
+   },
+   "boosting": {
+    "auc": 0.7605,
+    "expected to seen": 0.6612
+   },
+   "card, every year": {
+    "auc": 0.7613,
+    "expected to seen": 0.8346
+   },
+   "boosting, every year": {
+    "auc": 0.7777,
+    "expected to seen": 0.8041
+   }
+  },
+  {
+   "quarter": "2022Q3",
+   "loans": 11993,
+   "bad": 294,
+   "known on": "2025-09-30",
+   "psi of inputs": {
+    "amount": 0.114,
+    "guaranteed": 0.3613,
+    "rate_gap": 0.5282,
+    "jobs": 0.0208,
+    "fixed_rate": 0.0298,
+    "revolving": 0.0084,
+    "collateral": 0.019,
+    "franchise": 0.0426,
+    "owner": 0.0698,
+    "business_age": 1.2294,
+    "programme": 0.3948,
+    "sector": 0.0455,
+    "state": 0.0842
+   },
+   "psi of the raw rate": 1.5852,
+   "psi of the score": {
+    "card": 0.0407,
+    "boosting": 0.0208
+   },
+   "card": {
+    "auc": 0.7379,
+    "expected to seen": 0.5762
+   },
+   "boosting": {
+    "auc": 0.7386,
+    "expected to seen": 0.548
+   },
+   "card, every year": {
+    "auc": 0.755,
+    "expected to seen": 0.7125
+   },
+   "boosting, every year": {
+    "auc": 0.7619,
+    "expected to seen": 0.6932
+   }
+  },
+  {
+   "quarter": "2022Q4",
+   "loans": 11496,
+   "bad": 299,
+   "known on": "2025-12-31",
+   "psi of inputs": {
+    "amount": 0.0972,
+    "guaranteed": 0.3712,
+    "rate_gap": 0.4577,
+    "jobs": 0.0165,
+    "fixed_rate": 0.0277,
+    "revolving": 0.0007,
+    "collateral": 0.0145,
+    "franchise": 0.0445,
+    "owner": 0.079,
+    "business_age": 1.2099,
+    "programme": 0.3823,
+    "sector": 0.0471,
+    "state": 0.0882
+   },
+   "psi of the raw rate": 2.9706,
+   "psi of the score": {
+    "card": 0.0361,
+    "boosting": 0.0148
+   },
+   "card": {
+    "auc": 0.7685,
+    "expected to seen": 0.5674
+   },
+   "boosting": {
+    "auc": 0.7738,
+    "expected to seen": 0.5278
+   },
+   "card, every year": {
+    "auc": 0.7801,
+    "expected to seen": 0.6943
+   },
+   "boosting, every year": {
+    "auc": 0.7884,
+    "expected to seen": 0.6619
+   }
+  },
+  {
+   "quarter": "2023Q1",
+   "loans": 11775,
+   "bad": 334,
+   "known on": "2026-03-31",
+   "psi of inputs": {
+    "amount": 0.0579,
+    "guaranteed": 0.3528,
+    "rate_gap": 0.2976,
+    "jobs": 0.0106,
+    "fixed_rate": 0.0247,
+    "revolving": 0.0005,
+    "collateral": 0.0091,
+    "franchise": 0.0486,
+    "owner": 0.0829,
+    "business_age": 1.0547,
+    "programme": 0.3165,
+    "sector": 0.0612,
+    "state": 0.0836
+   },
+   "psi of the raw rate": 4.3916,
+   "psi of the score": {
+    "card": 0.0247,
+    "boosting": 0.0096
+   },
+   "card": {
+    "auc": 0.7611,
+    "expected to seen": 0.5095
+   },
+   "boosting": {
+    "auc": 0.755,
+    "expected to seen": 0.4884
+   },
+   "card, every year": {
+    "auc": 0.7693,
+    "expected to seen": 0.6174
+   },
+   "boosting, every year": {
+    "auc": 0.769,
+    "expected to seen": 0.6
+   }
+  },
+  {
+   "quarter": "2023Q2",
+   "loans": 12656,
+   "bad": 384,
+   "known on": "2026-06-30",
+   "psi of inputs": {
+    "amount": 0.0679,
+    "guaranteed": 0.3543,
+    "rate_gap": 0.4988,
+    "jobs": 0.0113,
+    "fixed_rate": 0.0196,
+    "revolving": 0.0013,
+    "collateral": 0.0141,
+    "franchise": 0.0328,
+    "owner": 0.0924,
+    "business_age": 1.0193,
+    "programme": 0.332,
+    "sector": 0.0529,
+    "state": 0.0888
+   },
+   "psi of the raw rate": 4.5326,
+   "psi of the score": {
+    "card": 0.0303,
+    "boosting": 0.0122
+   },
+   "card": {
+    "auc": 0.7839,
+    "expected to seen": 0.4628
+   },
+   "boosting": {
+    "auc": 0.7608,
+    "expected to seen": 0.4438
+   },
+   "card, every year": {
+    "auc": 0.7849,
+    "expected to seen": 0.5624
+   },
+   "boosting, every year": {
+    "auc": 0.7734,
+    "expected to seen": 0.5487
+   }
+  },
+  {
+   "quarter": "2023Q3",
+   "loans": 14324,
+   "bad": 431,
+   "known on": "2026-09-30",
+   "psi of inputs": {
+    "amount": 0.0846,
+    "guaranteed": 0.3358,
+    "rate_gap": 0.4881,
+    "jobs": 0.0165,
+    "fixed_rate": 0.0264,
+    "revolving": 0.0002,
+    "collateral": 0.0444,
+    "franchise": 0.0263,
+    "owner": 0.1085,
+    "business_age": 1.1212,
+    "programme": 0.5028,
+    "sector": 0.0541,
+    "state": 0.1131
+   },
+   "psi of the raw rate": 5.1032,
+   "psi of the score": {
+    "card": 0.0516,
+    "boosting": 0.0216
+   },
+   "card": {
+    "auc": 0.7521,
+    "expected to seen": 0.4551
+   },
+   "boosting": {
+    "auc": 0.7264,
+    "expected to seen": 0.4456
+   },
+   "card, every year": {
+    "auc": 0.7502,
+    "expected to seen": 0.5689
+   },
+   "boosting, every year": {
+    "auc": 0.7335,
+    "expected to seen": 0.5634
+   }
+  }
+ ],
+ "groups": {
+  "business_age: existing": {
+   "loans": 108283,
+   "bad": 0.0161,
+   "card": {
+    "auc": 0.7602,
+    "expected to seen": 0.6861
+   },
+   "boosting": {
+    "auc": 0.7657,
+    "expected to seen": 0.6433
+   }
+  },
+  "business_age: startup": {
+   "loans": 35092,
+   "bad": 0.01633,
+   "card": {
+    "auc": 0.7423,
+    "expected to seen": 0.5906
+   },
+   "boosting": {
+    "auc": 0.7737,
+    "expected to seen": 0.978
+   }
+  },
+  "business_age: new": {
+   "loans": 30090,
+   "bad": 0.02629,
+   "card": {
+    "auc": 0.7829,
+    "expected to seen": 0.8862
+   },
+   "boosting": {
+    "auc": 0.7847,
+    "expected to seen": 0.6755
+   }
+  },
+  "business_age: new owner": {
+   "loans": 24268,
+   "bad": 0.00449,
+   "card": {
+    "auc": 0.7095,
+    "expected to seen": 0.879
+   },
+   "boosting": {
+    "auc": 0.7146,
+    "expected to seen": 1.2125
+   }
+  },
+  "business_age: unknown": {
+   "loans": 10061,
+   "bad": 0.01749,
+   "card": {
+    "auc": 0.7261,
+    "expected to seen": 1.7704
+   },
+   "boosting": {
+    "auc": 0.7421,
+    "expected to seen": 1.1101
+   }
+  },
+  "owner: corporation": {
+   "loans": 193444,
+   "bad": 0.01625,
+   "card": {
+    "auc": 0.776,
+    "expected to seen": 0.7633
+   },
+   "boosting": {
+    "auc": 0.7824,
+    "expected to seen": 0.7446
+   }
+  },
+  "owner: individual": {
+   "loans": 11828,
+   "bad": 0.01928,
+   "card": {
+    "auc": 0.7126,
+    "expected to seen": 0.9475
+   },
+   "boosting": {
+    "auc": 0.7244,
+    "expected to seen": 0.8108
+   }
+  },
+  "programme: preferred lender": {
+   "loans": 102327,
+   "bad": 0.01106,
+   "card": {
+    "auc": 0.8141,
+    "expected to seen": 0.4824
+   },
+   "boosting": {
+    "auc": 0.8168,
+    "expected to seen": 0.7491
+   }
+  },
+  "programme: express": {
+   "loans": 85460,
+   "bad": 0.02366,
+   "card": {
+    "auc": 0.7271,
+    "expected to seen": 0.9647
+   },
+   "boosting": {
+    "auc": 0.72,
+    "expected to seen": 0.7418
+   }
+  },
+  "programme: general": {
+   "loans": 14828,
+   "bad": 0.00708,
+   "card": {
+    "auc": 0.7281,
+    "expected to seen": 0.6133
+   },
+   "boosting": {
+    "auc": 0.7245,
+    "expected to seen": 1.02
+   }
+  },
+  "programme: community": {
+   "loans": 2827,
+   "bad": 0.04351,
+   "card": {
+    "auc": 0.6041,
+    "expected to seen": 0.5546
+   },
+   "boosting": {
+    "auc": 0.58,
+    "expected to seen": 0.6064
+   }
+  },
+  "sector: food and hotels": {
+   "loans": 27016,
+   "bad": 0.01299,
+   "card": {
+    "auc": 0.7825,
+    "expected to seen": 0.7516
+   },
+   "boosting": {
+    "auc": 0.7838,
+    "expected to seen": 1.007
+   }
+  },
+  "sector: retail": {
+   "loans": 26983,
+   "bad": 0.01657,
+   "card": {
+    "auc": 0.7995,
+    "expected to seen": 0.8781
+   },
+   "boosting": {
+    "auc": 0.7943,
+    "expected to seen": 0.7444
+   }
+  },
+  "sector: construction": {
+   "loans": 24786,
+   "bad": 0.02001,
+   "card": {
+    "auc": 0.6834,
+    "expected to seen": 0.8161
+   },
+   "boosting": {
+    "auc": 0.7152,
+    "expected to seen": 0.7164
+   }
+  },
+  "sector: personal services": {
+   "loans": 18864,
+   "bad": 0.01633,
+   "card": {
+    "auc": 0.7956,
+    "expected to seen": 0.77
+   },
+   "boosting": {
+    "auc": 0.8016,
+    "expected to seen": 0.7098
+   }
+  },
+  "sector: health": {
+   "loans": 18803,
+   "bad": 0.00883,
+   "card": {
+    "auc": 0.7897,
+    "expected to seen": 0.6673
+   },
+   "boosting": {
+    "auc": 0.8038,
+    "expected to seen": 0.7375
+   }
+  },
+  "sector: professional services": {
+   "loans": 18083,
+   "bad": 0.01825,
+   "card": {
+    "auc": 0.7586,
+    "expected to seen": 0.8033
+   },
+   "boosting": {
+    "auc": 0.7636,
+    "expected to seen": 0.6506
+   }
+  },
+  "sector: manufacturing": {
+   "loans": 13918,
+   "bad": 0.00855,
+   "card": {
+    "auc": 0.7911,
+    "expected to seen": 0.913
+   },
+   "boosting": {
+    "auc": 0.8082,
+    "expected to seen": 1.0
+   }
+  },
+  "sector: transport": {
+   "loans": 13906,
+   "bad": 0.03186,
+   "card": {
+    "auc": 0.745,
+    "expected to seen": 0.7006
+   },
+   "boosting": {
+    "auc": 0.7375,
+    "expected to seen": 0.6557
+   }
+  },
+  "sector: support services": {
+   "loans": 11367,
+   "bad": 0.01636,
+   "card": {
+    "auc": 0.7406,
+    "expected to seen": 0.916
+   },
+   "boosting": {
+    "auc": 0.7709,
+    "expected to seen": 0.9377
+   }
+  },
+  "sector: wholesale": {
+   "loans": 9183,
+   "bad": 0.02145,
+   "card": {
+    "auc": 0.7762,
+    "expected to seen": 0.6436
+   },
+   "boosting": {
+    "auc": 0.7853,
+    "expected to seen": 0.6116
+   }
+  },
+  "sector: leisure": {
+   "loans": 6797,
+   "bad": 0.01618,
+   "card": {
+    "auc": 0.7065,
+    "expected to seen": 0.72
+   },
+   "boosting": {
+    "auc": 0.7328,
+    "expected to seen": 0.7358
+   }
+  },
+  "sector: real estate": {
+   "loans": 5518,
+   "bad": 0.01559,
+   "card": {
+    "auc": 0.8108,
+    "expected to seen": 0.4038
+   },
+   "boosting": {
+    "auc": 0.8274,
+    "expected to seen": 0.4967
+   }
+  },
+  "sector: finance": {
+   "loans": 4278,
+   "bad": 0.01216,
+   "card": {
+    "auc": 0.7707,
+    "expected to seen": 0.6372
+   },
+   "boosting": {
+    "auc": 0.779,
+    "expected to seen": 0.6025
+   }
+  },
+  "sector: education": {
+   "loans": 2976,
+   "bad": 0.01882,
+   "card": {
+    "auc": 0.6788,
+    "expected to seen": 0.8834
+   },
+   "boosting": {
+    "auc": 0.6966,
+    "expected to seen": 0.7318
+   }
+  },
+  "amount: to 350,000": {
+   "loans": 85886,
+   "bad": 0.01807,
+   "card": {
+    "auc": 0.6893,
+    "expected to seen": 0.5874
+   },
+   "boosting": {
+    "auc": 0.7039,
+    "expected to seen": 0.7395
+   }
+  },
+  "amount: above 350,000": {
+   "loans": 72067,
+   "bad": 0.00246,
+   "card": {
+    "auc": 0.6794,
+    "expected to seen": 1.0265
+   },
+   "boosting": {
+    "auc": 0.707,
+    "expected to seen": 1.2957
+   }
+  },
+  "amount: to 50,000": {
+   "loans": 49841,
+   "bad": 0.03337,
+   "card": {
+    "auc": 0.671,
+    "expected to seen": 0.9316
+   },
+   "boosting": {
+    "auc": 0.6749,
+    "expected to seen": 0.7015
+   }
+  }
+ },
+ "reasons": {
+  "refused by both": 30935,
+  "same first reason": 0.6618,
+  "reasons in common": 2.4469,
+  "at least two in common": 0.9665,
+  "first reason": {
+   "card": {
+    "amount": 0.6771,
+    "guaranteed": 0.0023,
+    "rate_gap": 0.2293,
+    "collateral": 0.0023,
+    "business_age": 0.0076,
+    "programme": 0.0028,
+    "sector": 0.0041,
+    "state": 0.0746
+   },
+   "boosting": {
+    "amount": 0.5165,
+    "guaranteed": 0.0833,
+    "rate_gap": 0.3413,
+    "business_age": 0.0067,
+    "programme": 0.0002,
+    "sector": 0.0116,
+    "state": 0.0403
+   }
+  }
+ },
+ "example": {
+  "application": {
+   "amount": 150000.0,
+   "guaranteed": 0.85,
+   "rate_gap": 1.0,
+   "jobs": 2.0,
+   "fixed_rate": "no",
+   "revolving": "no",
+   "collateral": "yes",
+   "franchise": "no",
+   "owner": "corporation",
+   "business_age": "startup",
+   "programme": "general",
+   "sector": "food and hotels",
+   "state": "FL"
+  },
+  "card": {
+   "chance": 0.0348,
+   "against": {
+    "state": 12.071,
+    "amount": 10.3,
+    "rate_gap": 10.22
+   }
+  },
+  "boosting": {
+   "chance": 0.07086,
+   "against": {
+    "guaranteed": 0.485,
+    "state": 0.463,
+    "amount": 0.367
+   }
+  },
+  "score": 583
+ },
+ "leaks": {
+  "the term": {
+   "auc": 0.9537,
+   "charged off among approved": 50895865
+  },
+  "the amount charged off": {
+   "auc": 0.9891,
+   "charged off among approved": 0
+  },
+  "a random split": {
+   "auc": 0.8127,
+   "expected to seen": 0.9589
+  }
+ },
+ "labels shuffled": {
+  "card": 0.4587,
+  "boosting": 0.5193
+ },
+ "costs": {
+  "one rule": {
+   "loans": 279242,
+   "training": 1.21,
+   "per 1,000": 0.0
+  },
+  "card": {
+   "loans": 279242,
+   "training": 4.58,
+   "per 1,000": 0.0029
+  },
+  "boosting": {
+   "loans": 279242,
+   "training": 9.16,
+   "per 1,000": 0.0168
+  },
+  "boosting, directed": {
+   "loans": 279242,
+   "training": 9.25,
+   "per 1,000": 0.0169
+  },
+  "boosting, 10,000 loans": {
+   "loans": 279242,
+   "training": 0.44,
+   "per 1,000": 0.0119
+  }
+ },
+ "card": {
+  "start": 606,
+  "rows": [
+   {
+    "input": "amount",
+    "above": null,
+    "up_to": 12650.0,
+    "points": -18
+   },
+   {
+    "input": "amount",
+    "above": 12650.0,
+    "up_to": 25350.0,
+    "points": -11
+   },
+   {
+    "input": "amount",
+    "above": 25350.0,
+    "up_to": 75050.0,
+    "points": -3
+   },
+   {
+    "input": "amount",
+    "above": 75050.0,
+    "up_to": 139950.0,
+    "points": 3
+   },
+   {
+    "input": "amount",
+    "above": 139950.0,
+    "up_to": 150250.0,
+    "points": -4
+   },
+   {
+    "input": "amount",
+    "above": 150250.0,
+    "up_to": 288350.0,
+    "points": 10
+   },
+   {
+    "input": "amount",
+    "above": 288350.0,
+    "up_to": 381250.0,
+    "points": 16
+   },
+   {
+    "input": "amount",
+    "above": 381250.0,
+    "up_to": null,
+    "points": 31
+   },
+   {
+    "input": "guaranteed",
+    "above": null,
+    "up_to": 0.5006499886512756,
+    "points": -1
+   },
+   {
+    "input": "guaranteed",
+    "above": 0.5006499886512756,
+    "up_to": 0.8499000072479248,
+    "points": 9
+   },
+   {
+    "input": "guaranteed",
+    "above": 0.8499000072479248,
+    "up_to": 0.8508500158786774,
+    "points": -6
+   },
+   {
+    "input": "guaranteed",
+    "above": 0.8508500158786774,
+    "up_to": null,
+    "points": -1
+   },
+   {
+    "input": "rate_gap",
+    "above": null,
+    "up_to": -0.7604999840259552,
+    "points": 15
+   },
+   {
+    "input": "rate_gap",
+    "above": -0.7604999840259552,
+    "up_to": -0.04050000011920929,
+    "points": 10
+   },
+   {
+    "input": "rate_gap",
+    "above": -0.04050000011920929,
+    "up_to": 0.0494999997317791,
+    "points": 4
+   },
+   {
+    "input": "rate_gap",
+    "above": 0.0494999997317791,
+    "up_to": 0.9990000128746033,
+    "points": 0
+   },
+   {
+    "input": "rate_gap",
+    "above": 0.9990000128746033,
+    "up_to": 1.7425000071525574,
+    "points": -7
+   },
+   {
+    "input": "rate_gap",
+    "above": 1.7425000071525574,
+    "up_to": 3.252500057220459,
+    "points": -12
+   },
+   {
+    "input": "rate_gap",
+    "above": 3.252500057220459,
+    "up_to": null,
+    "points": -13
+   },
+   {
+    "input": "jobs",
+    "above": null,
+    "up_to": 7.5,
+    "points": 0
+   },
+   {
+    "input": "jobs",
+    "above": 7.5,
+    "up_to": 9.5,
+    "points": 0
+   },
+   {
+    "input": "jobs",
+    "above": 9.5,
+    "up_to": 16.5,
+    "points": 0
+   },
+   {
+    "input": "jobs",
+    "above": 16.5,
+    "up_to": 26.5,
+    "points": 0
+   },
+   {
+    "input": "jobs",
+    "above": 26.5,
+    "up_to": 43.5,
+    "points": 0
+   },
+   {
+    "input": "jobs",
+    "above": 43.5,
+    "up_to": null,
+    "points": 0
+   },
+   {
+    "input": "fixed_rate",
+    "words": [
+     "yes"
+    ],
+    "points": 6
+   },
+   {
+    "input": "fixed_rate",
+    "words": [
+     "no"
+    ],
+    "points": -1
+   },
+   {
+    "input": "revolving",
+    "words": [
+     "no"
+    ],
+    "points": 0
+   },
+   {
+    "input": "revolving",
+    "words": [
+     "yes"
+    ],
+    "points": 0
+   },
+   {
+    "input": "collateral",
+    "words": [
+     "yes"
+    ],
+    "points": 3
+   },
+   {
+    "input": "collateral",
+    "words": [
+     "no"
+    ],
+    "points": -5
+   },
+   {
+    "input": "franchise",
+    "words": [
+     "yes"
+    ],
+    "points": 0
+   },
+   {
+    "input": "franchise",
+    "words": [
+     "no"
+    ],
+    "points": 0
+   },
+   {
+    "input": "owner",
+    "words": [
+     "corporation",
+     "partnership"
+    ],
+    "points": 0
+   },
+   {
+    "input": "owner",
+    "words": [
+     "individual"
+    ],
+    "points": -1
+   },
+   {
+    "input": "business_age",
+    "words": [
+     "existing"
+    ],
+    "points": 3
+   },
+   {
+    "input": "business_age",
+    "words": [
+     "startup"
+    ],
+    "points": -3
+   },
+   {
+    "input": "business_age",
+    "words": [
+     "unknown"
+    ],
+    "points": -5
+   },
+   {
+    "input": "business_age",
+    "words": [
+     "new"
+    ],
+    "points": -7
+   },
+   {
+    "input": "programme",
+    "words": [
+     "preferred lender"
+    ],
+    "points": 10
+   },
+   {
+    "input": "programme",
+    "words": [
+     "general"
+    ],
+    "points": 9
+   },
+   {
+    "input": "programme",
+    "words": [
+     "express",
+     "other"
+    ],
+    "points": -2
+   },
+   {
+    "input": "programme",
+    "words": [
+     "community"
+    ],
+    "points": -7
+   },
+   {
+    "input": "sector",
+    "words": [
+     "farming",
+     "health",
+     "real estate"
+    ],
+    "points": 16
+   },
+   {
+    "input": "sector",
+    "words": [
+     "finance",
+     "manufacturing",
+     "mining and energy"
+    ],
+    "points": 7
+   },
+   {
+    "input": "sector",
+    "words": [
+     "personal services"
+    ],
+    "points": 0
+   },
+   {
+    "input": "sector",
+    "words": [
+     "professional services"
+    ],
+    "points": 0
+   },
+   {
+    "input": "sector",
+    "words": [
+     "leisure",
+     "support services"
+    ],
+    "points": -1
+   },
+   {
+    "input": "sector",
+    "words": [
+     "construction",
+     "information"
+    ],
+    "points": -2
+   },
+   {
+    "input": "sector",
+    "words": [
+     "education",
+     "food and hotels",
+     "wholesale"
+    ],
+    "points": -3
+   },
+   {
+    "input": "sector",
+    "words": [
+     "other",
+     "retail",
+     "transport"
+    ],
+    "points": -6
+   },
+   {
+    "input": "state",
+    "words": [
+     "AK",
+     "CT",
+     "DC",
+     "HI",
+     "MA",
+     "ME",
+     "MT",
+     "ND",
+     "NH",
+     "RI",
+     "VI",
+     "WV"
+    ],
+    "points": 16
+   },
+   {
+    "input": "state",
+    "words": [
+     "ID",
+     "MI",
+     "NM",
+     "PA",
+     "WA",
+     "WI"
+    ],
+    "points": 9
+   },
+   {
+    "input": "state",
+    "words": [
+     "MN",
+     "MP",
+     "NJ",
+     "NY",
+     "VT",
+     "WY"
+    ],
+    "points": 5
+   },
+   {
+    "input": "state",
+    "words": [
+     "AR",
+     "CO",
+     "FM",
+     "GA",
+     "IA",
+     "IL",
+     "KY",
+     "LA",
+     "MD",
+     "OH",
+     "OR"
+    ],
+    "points": 0
+   },
+   {
+    "input": "state",
+    "words": [
+     "AZ",
+     "IN",
+     "MO",
+     "NC",
+     "NE",
+     "TN",
+     "UT",
+     "VA"
+    ],
+    "points": -2
+   },
+   {
+    "input": "state",
+    "words": [
+     "AL",
+     "CA",
+     "MS",
+     "PR",
+     "SD"
+    ],
+    "points": -5
+   },
+   {
+    "input": "state",
+    "words": [
+     "OK",
+     "TX"
+    ],
+    "points": -6
+   },
+   {
+    "input": "state",
+    "words": [
+     "DE",
+     "FL",
+     "GU",
+     "KS",
+     "NV",
+     "SC"
+    ],
+    "points": -11
+   }
+  ]
+ },
+ "one rule": "amount"
+}
