@@ -12,7 +12,7 @@ dependencies = [
   "numpy>=2.0",
   "pandas>=2.2.2,<4",
   "pyarrow>=17",
-  "scikit-learn>=1.5",
+  "scikit-learn>=1.10",
   "scipy>=1.14",
   "uvicorn>=0.30",
 ]

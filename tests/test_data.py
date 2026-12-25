@@ -1,4 +1,5 @@
 import io
+import json
 
 import numpy as np
 import pandas as pd
@@ -66,3 +67,19 @@ def test_the_audit_finds_a_column_that_is_written_after_the_outcome(raw):
     assert got["charged off in between"]["TermInMonths"] > 0.9
     assert got["charged off in between"]["GrossApproval"] == 0
     assert got["still running"]["TermInMonths"] == 0
+
+
+def test_the_audit_writes_counts_only(raw, tmp_path, monkeypatch, capsys):
+    """No name, no address and no key made from them may leave the memory."""
+    monkeypatch.setattr(audit, "RESULTS", tmp_path)
+    monkeypatch.setattr(audit, "fetch", lambda snapshot, columns: raw[columns].copy())
+    printed = json.dumps(audit.run()) + capsys.readouterr().out
+    written = "".join(p.read_text() for p in tmp_path.iterdir())
+    for text in (printed, written):
+        assert "Jane" not in text and "MAIN STREET" not in text.upper() and "12345" not in text
+        assert not any(str(k) in text for k in data.hashed_key(raw)[:500])
+
+
+def test_small_letters_in_the_header_are_the_same_columns(raw):
+    text = raw.rename(columns=str.lower).to_csv(index=False).encode("latin1")
+    assert list(data.read(io.BytesIO(text), data.KEEP)) == data.KEEP

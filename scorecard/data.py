@@ -13,7 +13,7 @@ import httpx
 import numpy as np
 import pandas as pd
 
-from .config import AS_OF, BASE, DATA, FILES, HORIZON, OLD_SNAPSHOT, SNAPSHOT
+from .config import AS_OF, BASE, DATA, FILES, HORIZON, SNAPSHOT
 
 # What is kept. Everything else in the source, names and addresses first of all, is not even parsed.
 AT_APPROVAL = [
@@ -35,7 +35,14 @@ def pieces(name: str):
 
 
 def read(source, columns: list[str]) -> pd.DataFrame:
-    return pd.read_csv(source, usecols=columns, dtype=str, encoding="latin1", on_bad_lines="error")
+    """Only `columns` are parsed. Older snapshots spell the same names in small letters."""
+    names = {c.lower(): c for c in columns}
+    wanted = lambda c: c.lower() in names  # noqa: E731
+    d = pd.read_csv(source, usecols=wanted, dtype=str, encoding="latin1", on_bad_lines="error")
+    d.columns = [names[c.lower()] for c in d]
+    if missing := set(columns) - set(d):
+        raise ValueError(f"the source has no column {sorted(missing)}")
+    return d[columns]
 
 
 def fetch(snapshot: str = SNAPSHOT, columns: list[str] | None = None) -> pd.DataFrame:
@@ -146,9 +153,6 @@ def load() -> pd.DataFrame:
 
 def hashed_key(raw: pd.DataFrame) -> np.ndarray:
     """A number that is the same for the same loan in two snapshots. It stays in memory and is never stored."""
-    text = raw[["ApprovalDate", *PERSONAL]].fillna("").agg("|".join, axis=1)
+    day = pd.to_datetime(raw["ApprovalDate"], errors="coerce", format="mixed").dt.strftime("%Y%m%d").fillna("")
+    text = day + "|" + raw[PERSONAL].fillna("").agg("|".join, axis=1).str.upper().str.replace(r"\s+", " ", regex=True)
     return np.array([zlib.crc32(t.encode()) << 32 | zlib.adler32(t.encode()) for t in text])
-
-
-def fetch_old() -> pd.DataFrame:
-    return fetch(OLD_SNAPSHOT, KEEP + PERSONAL)

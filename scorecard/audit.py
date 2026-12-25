@@ -25,6 +25,16 @@ def keyed(snapshot: str) -> pd.DataFrame:
     return raw[~raw.index.duplicated(keep=False)]
 
 
+def plain(t: pd.DataFrame) -> pd.DataFrame:
+    """The same value in the same form: 60, 60.0 and "60 " are no change."""
+    out = {}
+    for c in COLUMNS:
+        text = t[c].fillna("").astype(str).str.strip().str.upper()
+        number = pd.to_numeric(text, errors="coerce")
+        out[c] = text.where(number.isna(), number.round(4).astype(str))
+    return pd.DataFrame(out, index=t.index)
+
+
 def compare(old: pd.DataFrame, new: pd.DataFrame) -> dict:
     both = old.index.intersection(new.index)
     a, b = old.loc[both], new.loc[both]
@@ -35,9 +45,9 @@ def compare(old: pd.DataFrame, new: pd.DataFrame) -> dict:
         "paid back in between": was.eq("EXEMPT") & now.eq("PIF"),
         "charged off in between": was.eq("EXEMPT") & now.eq("CHGOFF"),
     }
-    out = {"loans matched": int(len(both)), "groups": {}}
+    out = {"loans": [len(old), len(new)], "loans matched": int(len(both)), "groups": {}}
     for name, mask in groups.items():
-        x, y = a[mask].fillna(""), b[mask].fillna("")
+        x, y = plain(a[mask]), plain(b[mask])
         out["groups"][name] = {"loans": int(mask.sum())} | {c: round(float((x[c] != y[c]).mean()), 4) for c in COLUMNS}
     return out
 
