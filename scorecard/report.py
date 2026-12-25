@@ -151,6 +151,12 @@ def table_card(r: dict) -> str:
     return "\n".join([line(["Input", "Group", "Points"]), "| :-- | :-- | --: |", *map(line, rows)])
 
 
+def table_audit_short(r: dict) -> str:
+    """The four columns that changed most for the loans that went bad."""
+    lines = table_audit(r).splitlines()
+    return "\n".join(lines[:6])
+
+
 def table_audit(r: dict) -> str:
     g = r["audit"]["groups"]
     rows = []
@@ -195,6 +201,16 @@ def _said(e: dict, name: str) -> str:
     return v if isinstance(v, str) else f"{v:,.0f}" if name in ("amount", "jobs") else f"{v:g}"
 
 
+def table_groups(r: dict) -> str:
+    rows = [
+        [g.replace("_", " "), f"{v['loans']:,}", pct(v["bad"], 2)]
+        + [f"{v[m][k]:.{d}f}" for m in ("card", "boosting") for k, d in (("auc", 3), ("expected to seen", 2))]
+        for g, v in r["test"]["groups"].items()
+    ]
+    head = ["Loans", "Number", "Bad", "Card AUC", "Card exp./seen", "Trees AUC", "Trees exp./seen"]
+    return grid(head, rows)
+
+
 def table_refused(r: dict) -> str:
     rows = []
     for m, v in r["refused"]["models"].items():
@@ -237,7 +253,7 @@ def render(template: str, r: dict) -> str:
         key = m[1].strip()
         if key.startswith("table:"):
             return TABLES[key[6:]](r)
-        path, _, fmt = key.rpartition(":")
+        path, _, fmt = key.partition(":")
         v = r
         for part in path.split("|"):
             v = v[int(part)] if isinstance(v, list) else v[part]

@@ -170,6 +170,26 @@ def over_time(d, new, fs, first, draws, aucs) -> list[dict]:
     return rows
 
 
+def groups(new: pd.DataFrame, fs: dict) -> dict:
+    """Both models, trained once, for parts of the test loans. Parts with fewer than 50 bad loans are left out."""
+    out = {}
+    size = pd.cut(new["amount"], [0, 50_000, 350_000, np.inf], labels=["to 50,000", "to 350,000", "above 350,000"])
+    parts = {c: new[c].astype(str) for c in ("business_age", "owner", "programme", "sector")} | {"amount": size}
+    for c, v in parts.items():
+        for w in v.value_counts().index:
+            at = (v == w).to_numpy()
+            t = new[at]
+            if t["bad"].sum() >= 50:
+                out[f"{c}: {w}"] = {"loans": len(t), "bad": round(float(t["bad"].mean()), 5)} | {
+                    m: {
+                        "auc": round(metrics.auc(t["bad"], fs[m][at]), 4),
+                        "expected to seen": round(metrics.expected_to_seen(t["bad"], fs[m][at]), 4),
+                    }
+                    for m in ("card", "boosting")
+                }
+    return out
+
+
 def reasons(new: pd.DataFrame, first: dict, fs: dict) -> dict:
     """The three inputs that speak most against a loan that both models would refuse. Do they name the same ones?"""
     refused = ~approved(new, fs["card"]) & ~approved(new, fs["boosting"])
@@ -261,6 +281,7 @@ def run(d: pd.DataFrame) -> dict:
         "models": scores(new, fs, draws, aucs),
         "comparisons": compared(new, fs, draws, aucs, COMPARISONS),
         "quarters": over_time(d, new, fs, first, draws, aucs),
+        "groups": groups(new, fs),
         "reasons": reasons(new, first, fs),
         "example": example(first),
         "leaks": leaks(d, new, chosen, draws),
