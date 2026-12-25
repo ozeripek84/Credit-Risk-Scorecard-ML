@@ -1,14 +1,8 @@
 # Technical file, along the headings of Annex IV
 
-**An exercise, not a certificate.** The EU AI Act counts systems that judge the creditworthiness of *natural persons* as
-high-risk (Annex III, point 5(b)). This scorecard judges loans to businesses, so it is not clearly within that point; for a sole
-owner the line is thin. The file shows what the nine headings of
-[Annex IV](https://eur-lex.europa.eu/eli/reg/2024/1689) ask of a model like this one, and where this project has nothing to
-offer. It does not say that anything here complies with the Act.
+**An exercise, not a certificate.** The EU AI Act counts systems that judge the creditworthiness of *natural persons* as high-risk (Annex III, point 5(b)). This scorecard judges loans to businesses, so it is not clearly within that point; for a sole owner the line is thin. The file shows what the nine headings of [Annex IV](https://eur-lex.europa.eu/eli/reg/2024/1689) ask of a model like this one, and where this project has nothing to offer. It does not say that anything here complies with the Act.
 
-**Dates.** The rules for high-risk systems of Annex III were to apply from 2 August 2026.
-[Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744) moved that to **2 December 2027**. It also lets small
-companies fill in a simplified form, which the Commission has yet to provide.
+**Dates.** The rules for high-risk systems of Annex III were to apply from 2 August 2026. [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744) moved that to **2 December 2027**. It also lets small companies fill in a simplified form, which the Commission has yet to provide.
 
 | Annex IV | Heading | Here |
 | :-- | :-- | :-- |
@@ -24,57 +18,35 @@ companies fill in a simplified form, which the Commission has yet to provide.
 
 ## 1. General description
 
-**Purpose.** To estimate the chance that a loan to a small business in the United States is charged off within 36 months after
-approval, and to say which inputs speak against it. **Not for**: real credit decisions, prices, capital rules, private persons,
-or loans outside this programme.
+**Purpose.** To estimate the chance that a loan to a small business in the United States is charged off within 36 months after approval, and to say which inputs speak against it. **Not for**: real credit decisions, prices, capital rules, private persons, or loans outside this programme.
 
-**Forms.** A command line, a small web service (`POST /score`) and a file that runs in a browser. All three read
-`web/model.json`. **Hardware**: any computer; the file has {{web|file kB:.0f}} kB. **Interface**: thirteen inputs; the answer is
-the score, the chance, the points of every input, up to three reasons and warnings for values that were not seen in training.
+**Forms.** A command line, a small web service (`POST /score`) and a file that runs in a browser. All three read `web/model.json`. **Hardware**: any computer; the file has {{web|file kB:.0f}} kB. **Interface**: thirteen inputs; the answer is the score, the chance, the points of every input, up to three reasons and warnings for values that were not seen in training.
 
 ## 2. Elements and development
 
-**Design.** Every input is cut into groups by a small tree, every group gets whole points from a logistic regression, and the
-points are added. 600 points mean 50 good loans for one bad one; 20 points more double that. The choice for rounded points
-costs accuracy and buys that a person can check the answer with a pencil. The whole card is in
-[RESULTS.md](RESULTS.md#the-card).
+**Design.** Every input is cut into groups by a small tree, every group gets whole points from a logistic regression, and the points are added. 600 points mean 50 good loans for one bad one; 20 points more double that. The choice for rounded points costs accuracy and buys that a person can check the answer with a pencil. The whole card is in [RESULTS.md](RESULTS.md#the-card).
 
-**Data.** The 7(a) loan file of the US Small Business Administration, recorded on
-30 September 2026, public domain. Training: {{test|training|loans:,}} loans whose outcome was known on 1 January 2019,
-{{test|training|share:.2%}} of them bad. Test: {{test|test|loans:,}} loans approved from January 2019 to September 2023,
-{{test|test|share:.2%}} bad.
+**Data.** The 7(a) loan file of the US Small Business Administration, recorded on 30 September 2026, public domain. Training: {{test|training|loans:,}} loans whose outcome was known on 1 January 2019, {{test|training|share:.2%}} of them bad. Test: {{test|test|loans:,}} loans approved from January 2019 to September 2023, {{test|test|share:.2%}} bad.
 
-**Labels.** Bad means charged off within 36 months. Loans younger than that have no label. Cancelled loans are left out.
-**Cleaning.** Names and addresses are dropped while the file is read. An input that changes after a loan has gone bad is refused
-by the code; how that was found is in the [README](../README.md).
+**Labels.** Bad means charged off within 36 months. Loans younger than that have no label. Cancelled loans are left out. **Cleaning.** Names and addresses are dropped while the file is read. An input that changes after a loan has gone bad is refused by the code; how that was found is in the [README](../README.md).
 
-**Validation and testing.** The plan was committed before any training ([ANALYSIS_PLAN.md](ANALYSIS_PLAN.md)). The settings were
-chosen on the loans of 2015 and frozen; the test was run once. **Discriminatory impact**: the loans say nothing about age or sex.
-The check runs on another data set, so it shows a method, not a finding about this card.
+**Validation and testing.** The plan was committed before any training ([ANALYSIS_PLAN.md](ANALYSIS_PLAN.md)). The settings were chosen on the loans of 2015 and frozen; the test was run once. **Discriminatory impact**: the loans say nothing about age or sex. The check runs on another data set, so it shows a method, not a finding about this card.
 
-**Human oversight.** See 3. **Cybersecurity**: the service refuses unknown fields and impossible values and keeps nothing. It has
-no login and no limit on requests; it must not face the internet as it is.
+**Human oversight.** See 3. **Cybersecurity**: the service refuses unknown fields and impossible values and keeps nothing. It has no login and no limit on requests; it must not face the internet as it is.
 
 ## 3. Monitoring, functioning and control
 
 **How good.** {{table:main}}
 
-**What it cannot do.** It has only seen loans that were given; what it says about people who used to be refused is a guess
-([simulation](RESULTS.md#loans-that-were-refused)). It does not know the general economy: in 2023 it expected fewer than half of the bad loans that came ({{quarter|2023Q3|card|expected to seen:.2f}} for every one seen
-in the last quarter).
+**What it cannot do.** It has only seen loans that were given; what it says about people who used to be refused is a guess ([simulation](RESULTS.md#loans-that-were-refused)). It does not know the general economy: in 2023 it expected fewer than half of the bad loans that came ({{quarter|2023Q3|card|expected to seen:.2f}} for every one seen in the last quarter).
 
-**The person.** The score is an opinion. A person decides, sees the three reasons, can overrule, and has to write down why.
-A warning about values never seen means: do not use the score. A share of overruled cases that rises is a sign that the card is
-out of date.
+**The person.** The score is an opinion. A person decides, sees the three reasons, can overrule, and has to write down why. A warning about values never seen means: do not use the score. A share of overruled cases that rises is a sign that the card is out of date.
 
 **Data that goes in.** Limits of every input are stored with the model and checked on every request.
 
 ## 4. Why these measures
 
-The order of the loans (AUC) decides who is refused, so it is measured within each quarter; across quarters it would reward a
-model for knowing which year was bad. The ratio of expected to seen bad loans tells whether the level is right, and a price or a
-reserve needs the level. The money charged off among the approved 80% puts both into dollars. The AUC alone would have hidden the
-largest problem of the test, a wrong level.
+The order of the loans (AUC) decides who is refused, so it is measured within each quarter; across quarters it would reward a model for knowing which year was bad. The ratio of expected to seen bad loans tells whether the level is right, and a price or a reserve needs the level. The money charged off among the approved 80% puts both into dollars. The AUC alone would have hidden the largest problem of the test, a wrong level.
 
 ## 5. Risks
 
@@ -88,16 +60,10 @@ largest problem of the test, a wrong level.
 
 ## 6. Changes
 
-Every version is a commit. The settings in `results/settings.json` are frozen; a new choice needs a new test period, because this
-one has been looked at.
+Every version is a commit. The settings in `results/settings.json` are frozen; a new choice needs a new test period, because this one has been looked at.
 
 ## 9. Monitoring after release
 
-Each quarter: the shift of the score and of every input (PSI) against the training loans; the share of loans refused; the share
-overruled. Each January: train again on what is known by then, compare with the card in use, change only if the interval of the
-difference excludes zero. As soon as outcomes arrive: expected against seen.
+Each quarter: the shift of the score and of every input (PSI) against the training loans; the share of loans refused; the share overruled. Each January: train again on what is known by then, compare with the card in use, change only if the interval of the difference excludes zero. As soon as outcomes arrive: expected against seen.
 
-How that plan would have done in the test: badly for the level, well for the order. The shift of the score passed the usual limit of 0.1 in
-{{found|psi alarms, card}} of {{found|quarters}} quarters, and not in one of the last eight, in which the level went from right to half of the
-truth. The yearly training helped the order and not the level. So the plan needs one thing more that this data cannot give: the share
-of loans that are 30 or 60 days late, which is known after months and not after three years.
+How that plan would have done in the test: badly for the level, well for the order. The shift of the score passed the usual limit of 0.1 in {{found|psi alarms, card}} of {{found|quarters}} quarters, and not in one of the last eight, in which the level went from right to half of the truth. The yearly training helped the order and not the level. So the plan needs one thing more that this data cannot give: the share of loans that are 30 or 60 days late, which is known after months and not after three years.

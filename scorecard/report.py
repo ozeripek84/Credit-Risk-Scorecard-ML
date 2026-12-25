@@ -19,14 +19,24 @@ PAGES = {
     DOCS / "TECHNICAL_FILE.template.md": DOCS / "TECHNICAL_FILE.md",
 }
 NAMES = {
-    "one rule": "One rule",
+    "one rule": "One rule: the amount",
     "card": "Scorecard",
-    "card, every year": "Scorecard, trained again every January",
     "boosting": "Boosted trees",
-    "boosting, every year": "Boosted trees, trained again every January",
-    "boosting, directed": "Boosted trees with fixed directions",
+    "boosting, directed": "Boosted trees, fixed directions",
     "boosting, 10,000 loans": "Boosted trees on 10,000 loans",
-    "TabICLv2": "TabICLv2 (reads 10,000 loans)",
+    "card, every year": "Scorecard, trained again every January",
+    "boosting, every year": "Boosted trees, trained again every January",
+    "TabICLv2": "TabICLv2, reads 10,000 loans",
+}
+AGAIN = ", every year"
+PAIRS = {
+    ("boosting", "card"): "Trees against the card",
+    ("boosting" + AGAIN, "card" + AGAIN): "The same, both trained again every January",
+    ("boosting", "boosting, directed"): "Free trees against trees with fixed directions",
+    ("card" + AGAIN, "card"): "Card: trained again every January against once",
+    ("boosting" + AGAIN, "boosting"): "Trees: trained again every January against once",
+    ("TabICLv2", "boosting, 10,000 loans"): "TabICLv2 against trees on the same 10,000 loans",
+    ("TabICLv2", "boosting"): "TabICLv2 against trees on all loans",
 }
 INPUT = {
     "amount": "Amount, US dollars",
@@ -92,8 +102,9 @@ def million(v: float, sign: str = "") -> str:
 
 
 def table_main(r: dict) -> str:
-    rows = []
-    for m, v in r["test"]["models"].items():
+    rows, models = [], r["test"]["models"]
+    for m in sorted(models, key=list(NAMES).index):
+        v = models[m]
         a, low, high = v["auc"]
         rows.append(
             [NAMES[m], f"{a:.3f} ({low:.3f} to {high:.3f})", f"{v['expected to seen']:.2f}"]
@@ -112,10 +123,7 @@ def table_comparisons(r: dict) -> str:
         if "charged off" in c:
             m, lo, hi = c["charged off"]
             money = f"{million(m, '+')} ({million(lo, '+')} to {million(hi, '+')})"
-        rows.append(
-            [f"{NAMES[c['a']]} against {NAMES[c['b']][0].lower() + NAMES[c['b']][1:]}"]
-            + [f"{a:+.4f} ({low:+.4f} to {high:+.4f})", verdict, money]
-        )
+        rows.append([PAIRS[c["a"], c["b"]]] + [f"{a:+.4f} ({low:+.4f} to {high:+.4f})", verdict, money])
     return grid(["Comparison", "AUC, difference", "Verdict", "Charged off, USD million"], rows)
 
 
@@ -241,6 +249,15 @@ def table_refused(r: dict) -> str:
             + [f"{v['expected to seen, the approved']:.2f}", f"{v['expected to seen, the refused']:.2f}"]
         )
     head = ["Model", "AUC, everyone", "AUC, the refused", "Expected / seen, approved", "Expected / seen, refused"]
+    return grid(head, rows)
+
+
+def table_fairness_short(r: dict) -> str:
+    rows = []
+    for m, v in r["fairness"]["models"].items():
+        g = v["groups"]
+        rows.append([m[0].upper() + m[1:], f"{v['auc']:.3f}", *(pct(g[k]["approved"]) for k in g)])
+    head = ["Share approved", "AUC", *(k for k in r["fairness"]["models"]["card"]["groups"])]
     return grid(head, rows)
 
 
