@@ -46,12 +46,14 @@ def _cuts(x: np.ndarray, y: np.ndarray, s: CardSettings, direction: int = 0) -> 
 
 
 class Scorecard:
-    def __init__(self, settings: CardSettings = CardSettings()):
-        self.s = settings
+    """`numbers`, `words` and `rising` name the inputs; the defaults are those of the loans."""
+
+    def __init__(self, settings: CardSettings = CardSettings(), numbers=NUMBERS, words=WORDS, rising=RISING):
+        self.s, self.numbers, self.names, self.rising = settings, set(numbers), [*numbers, *words], rising
 
     def _group(self, name: str, column: pd.Series) -> np.ndarray:
         rule = self.rules[name]
-        if name in NUMBERS:
+        if name in self.numbers:
             x = column.fillna(rule["middle"]).to_numpy(float)
             return np.searchsorted(rule["cuts"], x, side="left")
         return column.map(rule["of"]).fillna(rule["rest"]).to_numpy(int)
@@ -59,11 +61,11 @@ class Scorecard:
     def fit(self, x: pd.DataFrame, y: np.ndarray) -> Scorecard:
         y, self.rules, woe = np.asarray(y, float), {}, {}
         good, bad = (y == 0).sum(), (y == 1).sum()
-        for name in INPUTS:
-            if name in NUMBERS:
+        for name in self.names:
+            if name in self.numbers:
                 middle = float(x[name].median())
                 values = x[name].fillna(middle).to_numpy(float)
-                self.rules[name] = {"middle": middle, "cuts": _cuts(values, y, self.s, RISING.get(name, 0))}
+                self.rules[name] = {"middle": middle, "cuts": _cuts(values, y, self.s, self.rising.get(name, 0))}
             else:
                 # words are put in the order of their risk (pulled to the average when rare), then grouped like numbers
                 t = pd.DataFrame({"w": x[name].to_numpy(), "y": y}).groupby("w")["y"].agg(["sum", "count"])
@@ -76,21 +78,21 @@ class Scorecard:
             n = max(n, max(self.rules[name].get("of", {"": 0}).values()) + 1)
             g, b = (np.bincount(at, weights=(y == k).astype(float), minlength=n) + 0.5 for k in (0, 1))
             woe[name] = np.log((g / good) / (b / bad))  # above zero: safer than the average
-        z = np.column_stack([woe[n][self._group(n, x[n])] for n in INPUTS])
+        z = np.column_stack([woe[n][self._group(n, x[n])] for n in self.names])
         lr = LogisticRegression(alpha=self.s.alpha, max_iter=1000).fit(z, 1 - y)
         weight = np.clip(lr.coef_[0], 0, None)  # a negative weight would turn a group against its own record
         lr_base = float(lr.intercept_[0])
         start = BASE + FACTOR * (lr_base - np.log(ODDS))
         self.points, self.start = {}, 0
-        for name, w in zip(INPUTS, weight, strict=True):
+        for name, w in zip(self.names, weight, strict=True):
             self.points[name] = np.rint(FACTOR * w * woe[name]).astype(int)
         self.start = int(np.rint(start))
-        share = {n: np.bincount(self._group(n, x[n]), minlength=len(self.points[n])) / len(y) for n in INPUTS}
-        self.usual = {n: float(share[n] @ self.points[n]) for n in INPUTS}  # the points of an average loan
+        share = {n: np.bincount(self._group(n, x[n]), minlength=len(self.points[n])) / len(y) for n in self.names}
+        self.usual = {n: float(share[n] @ self.points[n]) for n in self.names}  # the points of an average loan
         return self
 
     def parts(self, x: pd.DataFrame) -> pd.DataFrame:
-        return pd.DataFrame({n: self.points[n][self._group(n, x[n])] for n in INPUTS}, index=x.index)
+        return pd.DataFrame({n: self.points[n][self._group(n, x[n])] for n in self.names}, index=x.index)
 
     def score(self, x: pd.DataFrame) -> np.ndarray:
         return self.start + self.parts(x).sum(axis=1).to_numpy()
@@ -105,10 +107,10 @@ class Scorecard:
     def table(self) -> list[dict]:
         """The card as rows: input, group in words, points."""
         rows = []
-        for n in INPUTS:
+        for n in self.names:
             rule, points = self.rules[n], self.points[n]
             for i, p in enumerate(points):
-                if n in NUMBERS:
+                if n in self.numbers:
                     low = rule["cuts"][i - 1] if i else None
                     high = rule["cuts"][i] if i < len(rule["cuts"]) else None
                     rows.append({"input": n, "above": low, "up_to": high, "points": int(p)})
