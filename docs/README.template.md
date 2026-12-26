@@ -2,11 +2,17 @@
 
 An independent portfolio project with public data. It is not a system or the data of any employer, and it is not financial advice.
 
+## Purpose
+
+**The problem.** A bank wants to know, before it pays, how likely a loan to a small business is to be lost. **The data** is every loan that the US Small Business Administration guaranteed since 2009, public and free. **The method** is a comparison under the bank's real conditions: a readable scorecard against boosted trees, trained only on what was known on the day, tested once on later loans. **What it is for:** to show a credit model from the raw data to the papers, with the mistakes that make such models look better than they are.
+
+## In short
+
 Banks still judge many loans with a scorecard: a page of points that a person can add up. Boosted trees promise better answers and are hard to explain. On {{test|training|loans:,}} loans to small businesses and a test of {{test|test|loans:,}} later ones: how much do the trees win, does the win last, and can the papers be written that the EU AI Act asks of high-risk systems?
 
 These are loans to **businesses**. The Act's point on creditworthiness speaks of natural persons, so the [technical file](docs/TECHNICAL_FILE.md) is an exercise along its headings, not a claim to comply.
 
-**[Walkthrough notebook](walkthrough.ipynb)**: the story with its charts, run from top to bottom on GitHub Actions. To open it yourself: `uv run --with jupyterlab jupyter lab walkthrough.ipynb`.
+**[Walkthrough notebook](walkthrough.ipynb)**: the project as a lesson, step by step: exploring the data, scaling, the imbalanced target, the models from KNN to LightGBM, and the metrics. Run from top to bottom on GitHub Actions. To open it yourself: `uv run --with jupyterlab jupyter lab walkthrough.ipynb`.
 
 **The trees win on average and lose in the end.** Trained once, they reach an AUC of {{test|models|boosting|auc|0:.3f}}, the card {{test|models|card|auc|0:.3f}}. With the safest 80% approved, that is {{found|saved:million}} of {{test|models|card|charged off among approved:million}} million dollars less charged off in under five years. But the win was largest in 2020, and in 2023 the card was the better one.
 
