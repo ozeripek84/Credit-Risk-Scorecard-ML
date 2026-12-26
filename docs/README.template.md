@@ -58,9 +58,9 @@ Of the {{test|reasons|refused by both:,}} test loans that both models would refu
 
 {{table:foundation}}
 
-*All {{foundation|bad:,}} bad loans of the test and 1,000 good ones per quarter, because it is slow. So these values differ a little from the table above.*
+*All {{foundation|bad:,}} bad loans of the test and 1,000 good ones per quarter, because the ready-made model is slow. So these values differ a little from the table above.*
 
-TODO-FOUNDATION
+TabICLv2 is not trained; it reads 10,000 past loans as examples and answers. With the same loans it is as good as the trees ({{foundation|comparisons|0|auc|0:+.3f}}, not shown to differ). The trees may read all {{test|training|loans:,}}, and then they are ahead by {{found|trees over foundation:.3f}}. They answer 1,000 loans in {{foundation|costs|boosting|per 1,000:.2f}} seconds, TabICLv2 in {{foundation|costs|TabICLv2|per 1,000:.0f}}.
 
 ### Loans that were refused
 

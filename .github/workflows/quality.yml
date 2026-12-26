@@ -15,7 +15,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
       - run: uv run scorecard download
-      - run: uv run scorecard quality --floor 0.60
+      - run: uv run scorecard quality --floor 0.70
       - name: The gate can turn red
         run: if uv run scorecard quality --floor 0.99; then exit 1; fi
       - name: The service answers, and refuses the final term of the loan

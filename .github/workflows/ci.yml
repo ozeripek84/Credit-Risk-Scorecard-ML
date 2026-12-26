@@ -16,3 +16,8 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - run: uv run scorecard report --check
+      - name: The check notices a changed number
+        run: |
+          sed -i 's/207,794/217,794/' README.md
+          if uv run scorecard report --check; then exit 1; fi

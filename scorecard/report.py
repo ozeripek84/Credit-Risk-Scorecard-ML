@@ -67,6 +67,7 @@ def results() -> dict:
         "best on validation": {
             m: max(t["auc"] for t in r["tuning"]["trials"] if t["model"] == m) for m in ("card", "boosting")
         },
+        "trees over foundation": -r["foundation"]["comparisons"][1]["auc"][0],
         "directed gain": -r["test"]["comparisons"][2]["auc"][0],
         "random gain": round(r["test"]["leaks"]["a random split"]["auc"] - models["boosting"]["auc"][0], 4),
         "women less men": {

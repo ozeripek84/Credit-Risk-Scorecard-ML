@@ -10,9 +10,11 @@
 
 {{table:main}}
 
-**Over time.** {{table:quarters}}
+**Over time.** The order holds, the level does not: {{quarter|2020Q3|card|expected to seen:.1f}} bad loans expected for every one seen in the third quarter of 2020, {{quarter|2023Q3|card|expected to seen:.2f}} three years later. [Every quarter](RESULTS.md#quarter-by-quarter).
 
-**Groups.** {{table:groups}}
+**Groups.** The card orders community loans and education worst, and real estate and preferred lenders best.
+
+{{table:groups}}
 
 *Loans of the test in groups, card trained once. AUC over all quarters together.*
 

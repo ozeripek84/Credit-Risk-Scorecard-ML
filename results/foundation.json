@@ -1,0 +1,55 @@
+{
+ "loans": 22392,
+ "bad": 3392,
+ "auc": {
+  "boosting": [
+   0.7865,
+   0.7767,
+   0.7955
+  ],
+  "boosting, 10,000 loans": [
+   0.7771,
+   0.7666,
+   0.7859
+  ],
+  "TabICLv2": [
+   0.7781,
+   0.768,
+   0.7872
+  ]
+ },
+ "comparisons": [
+  {
+   "a": "TabICLv2",
+   "b": "boosting, 10,000 loans",
+   "auc": [
+    0.001,
+    -0.0029,
+    0.0049
+   ]
+  },
+  {
+   "a": "TabICLv2",
+   "b": "boosting",
+   "auc": [
+    -0.0084,
+    -0.0123,
+    -0.0046
+   ]
+  }
+ ],
+ "costs": {
+  "boosting": {
+   "reads or trains": 7.4,
+   "per 1,000": 0.016
+  },
+  "boosting, 10,000 loans": {
+   "reads or trains": 0.4,
+   "per 1,000": 0.01
+  },
+  "TabICLv2": {
+   "reads or trains": 4.3,
+   "per 1,000": 64.661
+  }
+ }
+}

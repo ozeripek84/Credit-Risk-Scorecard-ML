@@ -20,11 +20,11 @@
 
 **Purpose.** To estimate the chance that a loan to a small business in the United States is charged off within 36 months after approval, and to say which inputs speak against it. **Not for**: real credit decisions, prices, capital rules, private persons, or loans outside this programme.
 
-**Forms.** A command line, a small web service (`POST /score`) and a file that runs in a browser. All three read `web/model.json`. **Hardware**: any computer; the file has {{web|file kB:.0f}} kB. **Interface**: thirteen inputs; the answer is the score, the chance, the points of every input, up to three reasons and warnings for values that were not seen in training.
+**Forms.** A command line, a small web service (`POST /score`) and a file that runs in a browser. The service and the browser read `web/model.json`. **Hardware**: any computer; the file has {{web|file kB:.0f}} kB. **Interface**: thirteen inputs; the answer is the score, the chance, the points of every input, up to three reasons and warnings for values that were not seen in training.
 
 ## 2. Elements and development
 
-**Design.** Every input is cut into groups by a small tree, every group gets whole points from a logistic regression, and the points are added. 600 points mean 50 good loans for one bad one; 20 points more double that. The choice for rounded points costs accuracy and buys that a person can check the answer with a pencil. The whole card is in [RESULTS.md](RESULTS.md#the-card).
+**Design.** Every input is cut into groups by a small tree, every group gets whole points from a logistic regression, and the points are added. 600 points mean 50 good loans for one bad one; 20 points more double that. Whole points may cost a little accuracy (not measured); in return a person can check the answer with a pencil. The whole card is in [RESULTS.md](RESULTS.md#the-card).
 
 **Data.** The 7(a) loan file of the US Small Business Administration, recorded on 30 September 2026, public domain. Training: {{test|training|loans:,}} loans whose outcome was known on 1 January 2019, {{test|training|share:.2%}} of them bad. Test: {{test|test|loans:,}} loans approved from January 2019 to September 2023, {{test|test|share:.2%}} bad.
 
@@ -36,9 +36,11 @@
 
 ## 3. Monitoring, functioning and control
 
-**How good.** {{table:main}}
+**How good.**
 
-**What it cannot do.** It has only seen loans that were given; what it says about people who used to be refused is a guess ([simulation](RESULTS.md#loans-that-were-refused)). It does not know the general economy: in 2023 it expected fewer than half of the bad loans that came ({{quarter|2023Q3|card|expected to seen:.2f}} for every one seen in the last quarter).
+{{table:main}}
+
+**What it cannot do.** It has only seen loans that were given; what it says about people who used to be refused is a guess ([simulation](RESULTS.md#loans-that-were-refused)). It does not know the general economy: in the last quarter of the test it expected fewer than half of the bad loans that came ({{quarter|2023Q3|card|expected to seen:.2f}} for every one seen).
 
 **The person.** The score is an opinion. A person decides, sees the three reasons, can overrule, and has to write down why. A warning about values never seen means: do not use the score. A share of overruled cases that rises is a sign that the card is out of date.
 
