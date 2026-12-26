@@ -6,6 +6,8 @@ Banks still judge many loans with a scorecard: a page of points that a person ca
 
 These are loans to **businesses**. The Act's point on creditworthiness speaks of natural persons, so the [technical file](docs/TECHNICAL_FILE.md) is an exercise along its headings, not a claim to comply.
 
+**[Walkthrough notebook](walkthrough.ipynb)**: the story with its charts, run from top to bottom on GitHub Actions. To open it yourself: `uv run --with jupyterlab jupyter lab walkthrough.ipynb`.
+
 **The trees win on average and lose in the end.** Trained once, they reach an AUC of 0.786, the card 0.767. With the safest 80% approved, that is 21 of 328 million dollars less charged off in under five years. But the win was largest in 2020, and in 2023 the card was the better one.
 
 **Neither model knows the level.** In the last quarter 3.0% of the loans went bad, and both had expected fewer than half of them. The usual alarm for drifting inputs was silent. It had been loudest two years before, when the level was right.
