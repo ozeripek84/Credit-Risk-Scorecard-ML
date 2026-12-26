@@ -4,7 +4,7 @@ An independent portfolio project with public data. It is not a system or the dat
 
 ## Purpose
 
-**The problem.** A bank wants to know, before it pays, how likely a loan to a small business is to be lost. **The data** is every loan that the US Small Business Administration guaranteed since 2009, public and free. **The method** is a comparison under the bank's real conditions: a readable scorecard against boosted trees, trained only on what was known on the day, tested once on later loans. **What it is for:** to show a credit model from the raw data to the papers, with the mistakes that make such models look better than they are.
+**The problem.** A bank wants to know, before it pays, how likely a loan to a small business is to be lost. **The data** is every 7(a) loan that the US Small Business Administration guaranteed since October 2009, public and free. **The method** is a comparison under the bank's real conditions: a readable scorecard against boosted trees, trained only on what was known on the day, tested once on later loans. **What it is for:** to show a credit model from the raw data to the papers, with the mistakes that make such models look better than they are.
 
 ## In short
 
